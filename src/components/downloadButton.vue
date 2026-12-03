@@ -22,6 +22,7 @@ export default {
   color: var(--color-text);
   display: inline-flex;
   gap: 0.5rem;
+  min-height: var(--touch-target);
   padding: 0.6rem 1.2rem;
   text-decoration: none;
   transition: 0.3s;

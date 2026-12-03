@@ -148,6 +148,8 @@ export default {
   left: 10px;
   z-index: 3;
   display: none;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
   padding: 0.45rem 0.7rem;
   border: none;
   border-radius: 5px;
@@ -272,12 +274,16 @@ export default {
     transition: left 0.3s ease;
   }
 
+  .sidebar:not(.expanded) {
+    box-shadow: none;
+  }
+
   .sidebar.expanded {
     left: 0;
   }
 
   .sidebar ul {
-    padding-top: 3.25rem;
+    padding-top: calc(10px + var(--touch-target) + 0.5rem);
   }
 }
 </style>

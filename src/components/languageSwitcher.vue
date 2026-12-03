@@ -3,7 +3,7 @@
     <button
       v-for="language in languages"
       :key="language.code"
-      class="language-button"
+      class="language-button touch-target"
       :class="{ active: language.code === currentLocale }"
       :title="language.label"
       :aria-label="language.label"
@@ -56,7 +56,7 @@ export default {
 
 .language-button {
   background-color: var(--color-surface-alt);
-  border: none;
+  border: 1px solid color-mix(in srgb, var(--color-icon-muted) 55%, transparent);
   border-radius: 5px;
   padding: 0.3rem 0.5rem;
   margin-left: 0.25rem;
@@ -69,6 +69,7 @@ export default {
 
 .language-button.active {
   background-color: hsla(160, 100%, 37%, 1);
+  border-color: transparent;
 }
 
 .flag {

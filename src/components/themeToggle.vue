@@ -1,6 +1,6 @@
 <template>
   <button
-    class="theme-toggle"
+    class="theme-toggle touch-target"
     :title="$t('header.switchTheme')"
     :aria-label="$t('header.switchTheme')"
     @click="themeStore.toggle()"
