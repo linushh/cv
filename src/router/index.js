@@ -12,7 +12,7 @@ const router = createRouter({
 
     {
       path: '/skills',
-      name: 'contactView',
+      name: 'skillsView',
       component: () => import('../views/skillsView.vue'),
     },
 
