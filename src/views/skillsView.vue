@@ -1,5 +1,7 @@
 <template>
   <div class="background-color">
+    <tagList :tags="skills.map((skill) => skill.title)" class="skill-tags" />
+
     <cardGrid :columns="2">
       <card
         v-for="skill in skills"
@@ -16,12 +18,14 @@
 <script>
 import card from '@/components/card.vue'
 import cardGrid from '@/components/cardGrid.vue'
+import tagList from '@/components/tagList.vue'
 import skills from '@/service/skills.js'
 
 export default {
   components: {
     card,
     cardGrid,
+    tagList,
   },
 
   data() {
@@ -35,5 +39,12 @@ export default {
 <style scoped>
 .background-color {
   background-color: var(--color-background);
+}
+
+.skill-tags {
+  justify-content: center;
+  margin: var(--space-5) auto 0;
+  max-width: 960px;
+  padding: 0 var(--space-3);
 }
 </style>

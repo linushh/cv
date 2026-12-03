@@ -27,6 +27,11 @@ const router = createRouter({
       name: 'experienceView',
       component: () => import('../views/experienceView.vue'),
     },
+
+    {
+      path: '/:pathMatch(.*)*',
+      redirect: '/',
+    },
   ],
 })
 
