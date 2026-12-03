@@ -1,5 +1,6 @@
 export default {
   header: {
+    language: 'Språk',
     switchTheme: 'Byt tema',
   },
 
@@ -31,6 +32,9 @@ Förutom datorer, teknik och idrott är jag också en stor naturälskare. Jag ty
 Jag skapade den här webbplatsen för att dela med mig av mina projekt, mina tankar och för att ge dig en bättre bild av vem jag är som person.
 Jag hoppas att du hittar något intressant här, och tveka inte att kontakta mig om du vill veta mer eller bara säga hej!`,
     downloadCv: 'Ladda ner CV',
+    viewProjects: 'Se projekt',
+    role: 'Mjukvaruutvecklare',
+    aboutTitle: 'Om mig',
   },
 
   skills: {

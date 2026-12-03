@@ -1,5 +1,6 @@
 export default {
   header: {
+    language: 'Language',
     switchTheme: 'Switch theme',
   },
 
@@ -31,6 +32,9 @@ Besides computers, technology, and sports, I am also a big nature lover. I enjoy
 I created this website to share my projects, my thoughts, and to give you a better picture of who I am as a person.
 I hope you find something interesting here and do not hesitate to contact me if you want to know more or just say hi!`,
     downloadCv: 'Download CV',
+    viewProjects: 'View projects',
+    role: 'Software Developer',
+    aboutTitle: 'About me',
   },
 
   skills: {

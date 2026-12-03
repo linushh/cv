@@ -1,39 +1,26 @@
 <template>
   <div class="language-switcher">
-    <button
-      v-for="language in languages"
-      :key="language.code"
-      class="language-button touch-target"
-      :class="{ active: language.code === currentLocale }"
-      :title="language.label"
-      :aria-label="language.label"
-      @click="setLocale(language.code)"
+    <i class="fa-solid fa-globe icon" aria-hidden="true"></i>
+    <select
+      class="language-select touch-target"
+      :aria-label="$t('header.language')"
+      :value="currentLocale"
+      @change="setLocale($event.target.value)"
     >
-      <img class="flag" :src="flags[language.code]" :alt="language.label" />
-    </button>
+      <option v-for="language in languages" :key="language.code" :value="language.code">
+        {{ language.label }}
+      </option>
+    </select>
   </div>
 </template>
 
 <script>
 import { languages, setLocale } from '@/i18n'
 
-import britishFlag from 'flag-icons/flags/4x3/gb.svg'
-import swedishFlag from 'flag-icons/flags/4x3/se.svg'
-import frenchFlag from 'flag-icons/flags/4x3/fr.svg'
-import germanFlag from 'flag-icons/flags/4x3/de.svg'
-
-const flags = {
-  en: britishFlag,
-  sv: swedishFlag,
-  fr: frenchFlag,
-  de: germanFlag,
-}
-
 export default {
   data() {
     return {
       languages,
-      flags,
     }
   },
 
@@ -51,31 +38,30 @@ export default {
 
 <style scoped>
 .language-switcher {
+  position: relative;
   display: flex;
+  align-items: center;
 }
 
-.language-button {
+.icon {
+  position: absolute;
+  left: 0.6rem;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+
+.language-select {
+  appearance: none;
   background-color: var(--color-surface-alt);
-  border: 1px solid color-mix(in srgb, var(--color-icon-muted) 55%, transparent);
-  border-radius: 5px;
-  padding: 0.3rem 0.5rem;
-  margin-left: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--color-on-surface);
   cursor: pointer;
+  font: inherit;
+  padding: 0.3rem 0.6rem 0.3rem 2rem;
 }
 
-.language-button:hover {
+.language-select:hover {
   background-color: var(--color-surface-hover);
-}
-
-.language-button.active {
-  background-color: hsla(160, 100%, 37%, 1);
-  border-color: transparent;
-}
-
-.flag {
-  display: block;
-  width: 1.4rem;
-  aspect-ratio: 4 / 3;
-  border-radius: 2px;
 }
 </style>

@@ -9,7 +9,11 @@
   <div class="body-size">
     <sidebar :socials="socials" :items="navItems" />
 
-    <RouterView />
+    <RouterView v-slot="{ Component }">
+      <Transition name="page" mode="out-in">
+        <component :is="Component" />
+      </Transition>
+    </RouterView>
   </div>
 
   <scrollToTop />
@@ -69,21 +73,31 @@ export default {
 <style scoped>
 .top-controls {
   position: fixed;
-  top: 10px;
-  right: 10px;
-  z-index: 3;
+  top: 0;
+  right: 0;
+  left: var(--sidebar-width);
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  height: var(--topbar-height);
+  padding: 0 var(--space-3);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
 }
 
 .body-size {
   min-height: calc(100vh - 93px);
+  padding-top: var(--topbar-height);
 }
 
 @media (max-width: 768px) {
-  .body-size {
-    padding-top: 3.5rem;
+  .top-controls {
+    left: 0;
+    z-index: 3;
+    padding: 0 10px;
   }
 }
 </style>

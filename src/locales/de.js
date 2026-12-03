@@ -1,5 +1,6 @@
 export default {
   header: {
+    language: 'Sprache',
     switchTheme: 'Design wechseln',
   },
 
@@ -31,6 +32,9 @@ Neben Computern, Technik und Sport bin ich auch ein großer Naturfreund. Ich ver
 Ich habe diese Website erstellt, um meine Projekte und meine Gedanken zu teilen und um dir ein besseres Bild davon zu geben, wer ich als Person bin.
 Ich hoffe, du findest hier etwas Interessantes, und zögere nicht, mich zu kontaktieren, wenn du mehr wissen möchtest oder einfach Hallo sagen willst!`,
     downloadCv: 'Lebenslauf herunterladen',
+    viewProjects: 'Projekte ansehen',
+    role: 'Softwareentwickler',
+    aboutTitle: 'Über mich',
   },
 
   skills: {

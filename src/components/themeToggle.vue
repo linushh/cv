@@ -25,8 +25,8 @@ export default {
 .theme-toggle {
   background-color: var(--color-surface-alt);
   border: none;
-  border-radius: 5px;
-  color: var(--color-on-surface);
+  border-radius: var(--radius);
+  color: var(--color-accent);
   font-size: 1rem;
   padding: 0.3rem 0.55rem;
   cursor: pointer;

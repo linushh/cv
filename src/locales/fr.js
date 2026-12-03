@@ -1,5 +1,6 @@
 export default {
   header: {
+    language: 'Langue',
     switchTheme: 'Changer de thème',
   },
 
@@ -31,6 +32,9 @@ En plus des ordinateurs, de la technologie et du sport, je suis aussi un grand a
 J'ai créé ce site web pour partager mes projets, mes réflexions et pour vous donner une meilleure image de qui je suis en tant que personne.
 J'espère que vous y trouverez quelque chose d'intéressant et n'hésitez pas à me contacter si vous voulez en savoir plus ou juste dire bonjour !`,
     downloadCv: 'Télécharger le CV',
+    viewProjects: 'Voir les projets',
+    role: 'Développeur logiciel',
+    aboutTitle: 'À propos de moi',
   },
 
   skills: {

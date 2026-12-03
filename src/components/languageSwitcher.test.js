@@ -18,33 +18,34 @@ beforeEach(() => {
 })
 
 describe('languageSwitcher', () => {
-  it('renders one button per language', () => {
+  it('renders one option per language', () => {
     const wrapper = mountSwitcher()
 
-    const buttons = wrapper.findAll('button.language-button')
-    expect(buttons).toHaveLength(languages.length)
-    expect(buttons.map((button) => button.attributes('aria-label'))).toEqual(
+    const options = wrapper.findAll('select option')
+    expect(options.map((option) => option.text())).toEqual(
       languages.map((language) => language.label),
     )
   })
 
-  it('marks the current locale as active', () => {
+  it('selects the current locale', () => {
     setLocale('sv')
     const wrapper = mountSwitcher()
 
-    const active = wrapper.findAll('button.language-button.active')
-    expect(active).toHaveLength(1)
-    expect(active[0].attributes('aria-label')).toBe('Svenska')
+    expect(wrapper.find('select').element.value).toBe('sv')
   })
 
-  it('switches the locale on click', async () => {
+  it('labels the select for screen readers', () => {
     const wrapper = mountSwitcher()
 
-    await wrapper.find('button[aria-label="Deutsch"]').trigger('click')
+    expect(wrapper.find('select').attributes('aria-label')).toBe('Language')
+  })
+
+  it('switches the locale on change', async () => {
+    const wrapper = mountSwitcher()
+
+    await wrapper.find('select').setValue('de')
 
     expect(i18n.global.locale).toBe('de')
-    expect(wrapper.findAll('button.language-button.active')[0].attributes('aria-label')).toBe(
-      'Deutsch',
-    )
+    expect(wrapper.find('select').element.value).toBe('de')
   })
 })

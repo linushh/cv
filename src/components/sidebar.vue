@@ -20,12 +20,12 @@
             :title="$t(item.labelKey)"
             :aria-label="$t(item.labelKey)"
             :aria-expanded="isExpanded"
-            @click="onNavIconClick(item.path)"
+            @click="$router.push(item.path)"
           >
             <i :class="item.icon"></i>
           </button>
 
-          <RouterLink class="label" :to="item.path">
+          <RouterLink class="label" :to="item.path" @click="collapse">
             {{ $t(item.labelKey) }}
           </RouterLink>
         </li>
@@ -38,7 +38,7 @@
             :title="social.title"
             :aria-label="social.title"
             :aria-expanded="isExpanded"
-            @click="onSocialIconClick(social.href)"
+            @click="openSocial(social.href)"
           >
             <i :class="social.icon"></i>
           </button>
@@ -46,6 +46,18 @@
           <a class="label" :href="social.href" target="_blank">
             {{ social.title }}
           </a>
+        </li>
+
+        <li class="toggle">
+          <button
+            class="icon"
+            :title="$t('nav.menu')"
+            :aria-label="$t('nav.menu')"
+            :aria-expanded="isExpanded"
+            @click="toggle"
+          >
+            <i class="fa-solid" :class="isExpanded ? 'fa-chevron-left' : 'fa-chevron-right'"></i>
+          </button>
         </li>
       </ul>
     </nav>
@@ -105,20 +117,8 @@ export default {
       this.isExpanded = !this.isExpanded
     },
 
-    onNavIconClick(path) {
-      if (this.isExpanded) {
-        this.$router.push(path)
-      } else {
-        this.toggle()
-      }
-    },
-
-    onSocialIconClick(href) {
-      if (this.isExpanded) {
-        window.open(href, '_blank')
-      } else {
-        this.toggle()
-      }
+    openSocial(href) {
+      window.open(href, '_blank')
     },
 
     collapse() {
@@ -152,7 +152,7 @@ export default {
   min-height: var(--touch-target);
   padding: 0.45rem 0.7rem;
   border: none;
-  border-radius: 5px;
+  border-radius: var(--radius);
   background-color: var(--color-surface-alt);
   color: var(--color-on-surface);
   font-size: 1.1rem;
@@ -167,6 +167,7 @@ export default {
   position: fixed;
   inset: 0;
   z-index: 1;
+  background-color: transparent;
 }
 
 .sidebar {
@@ -176,10 +177,16 @@ export default {
   left: 0;
   z-index: 2;
   width: var(--sidebar-width);
-  overflow: hidden;
+  overflow: hidden auto;
+  scrollbar-width: none;
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-rail);
-  transition: width 0.25s ease;
+  border-right: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: width var(--transition);
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
 }
 
 .sidebar.expanded {
@@ -189,6 +196,7 @@ export default {
 .sidebar ul {
   display: flex;
   flex-direction: column;
+  min-height: 100%;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -210,9 +218,17 @@ export default {
   background-color: var(--color-surface-hover);
 }
 
+.sidebar li.active {
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.sidebar li.toggle {
+  margin-top: auto;
+}
+
 .sidebar li.divider {
   height: 1px;
-  margin: 0.5rem 0;
+  margin: var(--space-2) 0;
   background-color: var(--color-surface-hover);
 }
 
@@ -226,7 +242,7 @@ export default {
   border: none;
   background-color: transparent;
   color: var(--color-icon-muted);
-  font-size: 1rem;
+  font-size: var(--font-size-md);
   cursor: pointer;
 }
 
@@ -263,6 +279,18 @@ export default {
   transform: none;
 }
 
+@media (hover: hover) and (min-width: 769px) {
+  .sidebar:hover {
+    width: var(--sidebar-expanded-width);
+  }
+
+  .sidebar:hover .label {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
 @media (max-width: 768px) {
   .burger {
     display: block;
@@ -282,8 +310,16 @@ export default {
     left: 0;
   }
 
+  .sidebar li.toggle {
+    display: none;
+  }
+
+  .overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
   .sidebar ul {
-    padding-top: calc(10px + var(--touch-target) + 0.5rem);
+    padding-top: var(--topbar-height);
   }
 }
 </style>
