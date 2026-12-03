@@ -7,7 +7,7 @@
   </header>
 
   <div class="body-size">
-    <sidebar :socials="socials" :items="navItems" />
+    <sidebar :socials="socialLinks" :items="navItems" />
 
     <RouterView v-slot="{ Component }">
       <Transition name="page" mode="out-in">
@@ -40,6 +40,7 @@ export default {
   data() {
     return {
       socials: socials.getSocials(),
+      socialLinks: socials.getSocialLinks(),
       navItems: nav.getNavItems(),
     }
   },

@@ -6,7 +6,10 @@
       class="img margin"
       :class="imageVariant"
       :alt="title"
+      role="button"
+      tabindex="0"
       @click="showPreview"
+      @keydown.enter="showPreview"
     />
 
     <div class="container">
@@ -141,8 +144,8 @@ export default {
 }
 
 .modal img {
-  max-width: 40%;
-  max-height: 40%;
+  max-width: 90%;
+  max-height: 90%;
   border-radius: var(--radius);
 }
 

@@ -13,7 +13,10 @@
         :key="index"
         :src="image.src"
         :alt="$t('common.imageAlt', [title, index + 1])"
+        role="button"
+        tabindex="0"
         @click="openPreview(index)"
+        @keydown.enter="openPreview(index)"
       />
     </div>
 

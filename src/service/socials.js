@@ -14,6 +14,15 @@ function getSocials() {
   }
 }
 
+function getSocialLinks() {
+  return [
+    { title: 'Github', href: github, icon: 'fa-brands fa-github' },
+    { title: 'LinkedIn', href: linkedIn, icon: 'fa-brands fa-linkedin' },
+    { title: 'Facebook', href: facebook, icon: 'fa-brands fa-facebook' },
+  ]
+}
+
 export default {
   getSocials,
+  getSocialLinks,
 }

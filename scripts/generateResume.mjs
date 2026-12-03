@@ -1,8 +1,5 @@
-// Generates public/resume-en.pdf from the project's own data sources.
-// Admission: the previous iterations of this script hand-rolled a PDF layout
-// engine and got messy. This version delegates layout to pdfmake, which is
-// installed ad hoc (`npm install --no-save pdfmake`) and is NOT a project
-// dependency — it only runs when you regenerate the resume.
+// Generates public/resume-en.pdf from the project data sources.
+// pdfmake is not a project dependency. Install it first: npm install --no-save pdfmake
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'

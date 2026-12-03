@@ -10,7 +10,7 @@
       <i class="fa-solid" :class="isExpanded ? 'fa-xmark' : 'fa-bars'"></i>
     </button>
 
-    <div v-if="isExpanded" class="overlay" @click="collapse"></div>
+    <div v-if="isExpanded" class="overlay"></div>
 
     <nav class="sidebar" :class="{ expanded: isExpanded }">
       <ul>
@@ -25,14 +25,14 @@
             <i :class="item.icon"></i>
           </button>
 
-          <RouterLink class="label" :to="item.path" @click="collapse">
+          <RouterLink class="label" :to="item.path">
             {{ $t(item.labelKey) }}
           </RouterLink>
         </li>
 
         <li class="divider"></li>
 
-        <li v-for="social in socialLinks" :key="social.title">
+        <li v-for="social in socials" :key="social.title">
           <button
             class="icon"
             :title="social.title"
@@ -68,8 +68,8 @@
 export default {
   props: {
     socials: {
-      type: Object,
-      default: () => ({}),
+      type: Array,
+      default: () => [],
     },
 
     items: {
@@ -82,16 +82,6 @@ export default {
     return {
       isExpanded: false,
     }
-  },
-
-  computed: {
-    socialLinks() {
-      return [
-        { title: 'Github', href: this.socials.github, icon: 'fa-brands fa-github' },
-        { title: 'LinkedIn', href: this.socials.linkedIn, icon: 'fa-brands fa-linkedin' },
-        { title: 'Facebook', href: this.socials.facebook, icon: 'fa-brands fa-facebook' },
-      ]
-    },
   },
 
   watch: {

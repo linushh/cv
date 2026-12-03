@@ -1,5 +1,11 @@
 <template>
-  <div class="project-tile" @click="$emit('open')">
+  <div
+    class="project-tile"
+    role="button"
+    tabindex="0"
+    @click="$emit('open')"
+    @keydown.enter="$emit('open')"
+  >
     <lazyImage v-if="cover" :src="cover" alt="" class="cover" />
 
     <div class="overlay">
