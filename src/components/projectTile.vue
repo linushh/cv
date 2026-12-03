@@ -1,6 +1,6 @@
 <template>
   <div class="project-tile" @click="$emit('open')">
-    <lazyImage v-if="cover" :src="cover" class="cover" />
+    <lazyImage v-if="cover" :src="cover" alt="" class="cover" />
 
     <div class="overlay">
       <h3 class="title">{{ title }}</h3>
@@ -60,7 +60,7 @@ export default {
 
 .title {
   color: white;
-  font-size: 1.2rem;
+  font-size: 1rem;
 }
 
 .image-count {

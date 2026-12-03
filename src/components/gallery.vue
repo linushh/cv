@@ -4,7 +4,7 @@
       <button class="back-button pointer" @click="$emit('close')">
         <i class="fa-solid fa-arrow-left"></i>
       </button>
-      <h1 class="gallery-title">{{ title }}</h1>
+      <h2 class="gallery-title">{{ title }}</h2>
     </header>
 
     <div class="image-grid">
@@ -12,6 +12,7 @@
         v-for="(image, index) in images"
         :key="index"
         :src="image.src"
+        :alt="$t('common.imageAlt', [title, index + 1])"
         @click="openPreview(index)"
       />
     </div>
@@ -22,13 +23,18 @@
     </footer>
 
     <div v-if="currentIndex !== null" class="modal" @click.self="closePreview">
-      <img :src="images[currentIndex].src" alt="Preview" class="preview" />
+      <img
+        :src="images[currentIndex].src"
+        :alt="$t('common.imageAlt', [title, currentIndex + 1])"
+        class="preview"
+      />
 
       <div class="filmstrip">
         <img
           v-for="(image, index) in images"
           :key="index"
           :src="image.src"
+          :alt="$t('common.imageAlt', [title, index + 1])"
           :class="{ active: index === currentIndex }"
           @click="openPreview(index)"
         />
@@ -162,7 +168,7 @@ export default {
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 3;
+  z-index: 5;
   background-color: rgba(0, 0, 0, 0.85);
   display: flex;
   flex-direction: column;

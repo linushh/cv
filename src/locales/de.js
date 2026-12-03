@@ -4,6 +4,7 @@ export default {
   },
 
   common: {
+    imageAlt: '{0} {1}',
     backToTop: 'Nach oben',
   },
 
