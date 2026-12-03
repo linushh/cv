@@ -6,6 +6,7 @@
       :title="$t(project.titleKey)"
       :image-count="$t('projects.images', [project.images.length])"
       :cover="project.cover"
+      :tags="project.tags"
       @open="activeProject = project"
     />
   </div>
@@ -46,15 +47,15 @@ export default {
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
-  margin: 5rem 2rem 2rem;
-  margin-left: calc(var(--sidebar-width) + 2rem);
+  gap: var(--space-4);
+  margin: var(--space-4);
+  margin-left: calc(var(--sidebar-width) + var(--space-4));
 }
 
 @media (max-width: 768px) {
   .projects-grid {
     grid-template-columns: 1fr;
-    margin: 2rem;
+    margin: var(--space-4);
   }
 }
 </style>

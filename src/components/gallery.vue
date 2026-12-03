@@ -118,14 +118,14 @@ export default {
 .gallery-header {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin: 2rem 2rem 1rem calc(var(--sidebar-width) + 2rem);
+  gap: var(--space-3);
+  margin: var(--space-4) var(--space-4) var(--space-3) calc(var(--sidebar-width) + var(--space-4));
 }
 
 .back-button {
   background-color: var(--color-surface-alt);
   border: none;
-  border-radius: 5px;
+  border-radius: var(--radius);
   color: var(--color-on-surface);
   font-size: 1rem;
   padding: 0.5rem 0.8rem;
@@ -142,33 +142,33 @@ export default {
 .image-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
-  margin: 0 2rem 2rem calc(var(--sidebar-width) + 2rem);
+  gap: var(--space-3);
+  margin: 0 var(--space-4) var(--space-4) calc(var(--sidebar-width) + var(--space-4));
 }
 
 .image-grid img {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: 5px;
+  border-radius: var(--radius);
   cursor: pointer;
 }
 
 .image-grid img:hover {
-  outline: 3px solid #8ecccc;
+  outline: 3px solid var(--color-accent);
 }
 
 .gallery-links {
   display: flex;
   justify-content: center;
-  gap: 2rem;
-  margin: 0 2rem 2rem calc(var(--sidebar-width) + 2rem);
+  gap: var(--space-4);
+  margin: 0 var(--space-4) var(--space-4) calc(var(--sidebar-width) + var(--space-4));
 }
 
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: var(--z-modal);
   background-color: rgba(0, 0, 0, 0.85);
   display: flex;
   flex-direction: column;
@@ -180,15 +180,15 @@ export default {
   margin: auto;
   max-width: 80%;
   max-height: 70vh;
-  border-radius: 5px;
+  border-radius: var(--radius);
 }
 
 .filmstrip {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-2);
   max-width: 90%;
-  margin: 0 auto 1rem;
-  padding: 0.25rem;
+  margin: 0 auto var(--space-3);
+  padding: var(--space-1);
   overflow-x: auto;
 }
 
@@ -196,7 +196,7 @@ export default {
   height: 70px;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--radius);
   cursor: pointer;
   opacity: 0.6;
   flex-shrink: 0;
@@ -207,7 +207,7 @@ export default {
 }
 
 .filmstrip img.active {
-  outline: 3px solid hsla(160, 100%, 37%, 1);
+  outline: 3px solid var(--color-accent);
   opacity: 1;
 }
 
@@ -215,8 +215,8 @@ export default {
   .gallery-header,
   .image-grid,
   .gallery-links {
-    margin-left: 1rem;
-    margin-right: 1rem;
+    margin-left: var(--space-3);
+    margin-right: var(--space-3);
   }
 
   .image-grid {

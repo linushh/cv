@@ -46,7 +46,7 @@ export default {
   z-index: 2;
   background-color: var(--color-surface-alt);
   border: none;
-  border-radius: 5px;
+  border-radius: var(--radius);
   color: var(--color-on-surface);
   font-size: 1.1rem;
   padding: 0.6rem 0.8rem;

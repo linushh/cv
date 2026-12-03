@@ -5,20 +5,23 @@
     <div class="overlay">
       <h3 class="title">{{ title }}</h3>
       <p class="image-count">{{ imageCount }}</p>
+      <tagList :tags="tags" variant="overlay" />
     </div>
   </div>
 </template>
 
 <script>
 import lazyImage from '@/components/lazyImage.vue'
+import tagList from '@/components/tagList.vue'
 
 export default {
-  components: { lazyImage },
+  components: { lazyImage, tagList },
 
   props: {
     title: { type: String, default: '' },
     imageCount: { type: String, default: '' },
     cover: { type: String, default: '' },
+    tags: { type: Array, default: () => [] },
   },
 
   emits: ['open'],
@@ -29,10 +32,13 @@ export default {
 .project-tile {
   position: relative;
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: var(--radius);
   background-color: var(--color-card);
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-card);
   cursor: pointer;
+  transition:
+    box-shadow var(--transition),
+    transform var(--transition);
   aspect-ratio: 16 / 10;
 }
 
@@ -42,6 +48,11 @@ export default {
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
+}
+
+.project-tile:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
 }
 
 .project-tile:hover .cover {
@@ -55,7 +66,12 @@ export default {
   flex-direction: column;
   justify-content: flex-end;
   padding: 1rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 55%);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.55) 60%,
+    rgba(0, 0, 0, 0.25)
+  );
 }
 
 .title {
@@ -65,6 +81,7 @@ export default {
 
 .image-count {
   color: #ccc;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-2);
 }
 </style>

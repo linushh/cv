@@ -3,9 +3,6 @@
     <lazyImage
       v-if="image"
       :src="image"
-      :width="width"
-      :height="height"
-      :style="height ? { '--img-h': height + 'px' } : null"
       class="img margin"
       :class="imageVariant"
       :alt="title"
@@ -21,9 +18,11 @@
       <p class="margin-ten">{{ text }}</p>
     </div>
 
-    <div v-if="isPreviewOpen" class="modal" @click="closePreview">
-      <img :src="image" :alt="title" :class="imageVariant" />
-    </div>
+    <Teleport to="body">
+      <div v-if="isPreviewOpen" class="modal" @click="closePreview">
+        <img :src="image" :alt="title" :class="imageVariant" />
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -40,10 +39,8 @@ export default {
     imageVariant: {
       type: String,
       default: 'photo',
-      validator: (value) => ['photo', 'round', 'logo'].includes(value),
+      validator: (value) => ['photo', 'logo'].includes(value),
     },
-    width: { type: [Number, String], default: null },
-    height: { type: [Number, String], default: null },
   },
 
   data() {
@@ -80,7 +77,7 @@ export default {
 
 <style scoped>
 .margin-ten {
-  margin: 10px 0;
+  margin: var(--space-2) 0;
   white-space: pre-wrap;
   color: var(--color-card-text);
 }
@@ -91,19 +88,22 @@ export default {
   justify-content: center;
   flex-direction: column;
 
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-  transition: 0.3s;
-  border-radius: 5px;
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow var(--transition),
+    transform var(--transition);
+  border-radius: var(--radius);
   background-color: var(--color-card);
   max-width: 960px;
 }
 
 .card:hover {
-  box-shadow: 0 8px 16px 0 #3a4042;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
 }
 
 .container {
-  padding: 2px 16px;
+  padding: var(--space-1) var(--space-3);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -111,21 +111,17 @@ export default {
 }
 
 .img {
-  border-radius: 5px 5px 5px 5px;
-  height: min(var(--img-h, 350px), 350px);
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius);
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  max-width: 560px;
+  object-fit: cover;
   cursor: pointer;
 }
 
-.img.round {
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
 .img.logo {
+  aspect-ratio: auto;
   width: 350px;
   height: 220px;
   object-fit: contain;
@@ -141,26 +137,18 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 3;
+  z-index: var(--z-modal);
 }
 
 .modal img {
   max-width: 40%;
   max-height: 40%;
-  border-radius: 5px;
-}
-
-.modal img.round {
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 50%;
+  border-radius: var(--radius);
 }
 
 @media (max-width: 768px) {
   .img {
-    margin: 2px;
-    width: 250px;
-    height: auto;
+    margin: var(--space-1);
   }
 
   .img.logo {
