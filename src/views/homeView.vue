@@ -1,8 +1,22 @@
 <template>
   <div class="background-color">
-    <div class="home-layout margin">
-      <card :image="image" :text="$t('home.about')" :title="socials.name" image-variant="round" />
-      <download-button :href="resumePath">{{ $t('home.downloadCv') }}</download-button>
+    <section class="hero">
+      <lazyImage :src="image" :alt="socials.name" width="160" height="160" class="avatar" />
+      <h2 class="hero-name">{{ socials.name }}</h2>
+      <p class="hero-role">{{ $t('home.role') }}</p>
+
+      <div class="hero-actions">
+        <action-button :href="resumePath" icon="fa-solid fa-download" download>
+          {{ $t('home.downloadCv') }}
+        </action-button>
+        <action-button to="/projects" variant="secondary" icon="fa-solid fa-folder-open">
+          {{ $t('home.viewProjects') }}
+        </action-button>
+      </div>
+    </section>
+
+    <div class="home-layout">
+      <card :text="$t('home.about')" :title="$t('home.aboutTitle')" />
     </div>
   </div>
 </template>
@@ -12,12 +26,14 @@ import profile from '@/assets/profile.jpg'
 import socials from '@/service/socials.js'
 import resume from '@/service/resume.js'
 import card from '@/components/card.vue'
-import downloadButton from '@/components/downloadButton.vue'
+import actionButton from '@/components/actionButton.vue'
+import lazyImage from '@/components/lazyImage.vue'
 
 export default {
   components: {
     card,
-    downloadButton,
+    actionButton,
+    lazyImage,
   },
 
   data() {
@@ -40,25 +56,47 @@ export default {
   background-color: var(--color-background);
 }
 
-.home-layout {
+.hero {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 2px 16px;
-  width: auto;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-3) var(--space-4);
+  text-align: center;
 }
 
-.margin {
-  margin: 1rem;
+.avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-card);
 }
 
-.margin :deep(.download-button) {
-  margin-top: 3rem;
+.hero-name {
+  color: var(--color-heading);
+  font-size: var(--font-size-hero);
+  line-height: 1.15;
 }
 
-@media (max-width: 768px) {
-  .margin {
-    margin: 1.5rem;
-  }
+.hero-role {
+  color: var(--color-accent);
+  font-size: var(--font-size-lg);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+.home-layout {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-3);
+  margin: 0 auto var(--space-5);
+  max-width: 960px;
 }
 </style>
