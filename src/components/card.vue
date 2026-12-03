@@ -80,7 +80,7 @@ export default {
 
 <style scoped>
 .margin-ten {
-  margin: 10px;
+  margin: 10px 0;
   white-space: pre-wrap;
   color: var(--color-card-text);
 }

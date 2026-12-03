@@ -58,7 +58,7 @@ export default {
 
 @media (max-width: 768px) {
   .margin {
-    margin: 3rem;
+    margin: 1.5rem;
   }
 }
 </style>
