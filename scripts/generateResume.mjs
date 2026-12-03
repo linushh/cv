@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const en = (await import(new URL('../src/locales/en.js', import.meta.url))).default
 const socialsRaw = (await import(new URL('../src/service/socials.js', import.meta.url))).default
 const socials = socialsRaw.getSocials()
-const selfie = fs.readFileSync(path.join(root, 'src/assets/selfie.jpg'), 'base64')
+const selfie = fs.readFileSync(path.join(root, 'src/assets/profile.jpg'), 'base64')
 
 const pdfmake = (await import('pdfmake')).default
 const vfs = (await import('pdfmake/build/vfs_fonts.js')).default
@@ -31,7 +31,6 @@ pdfmake.setLocalAccessPolicy((file) => {
 const content = []
 content.push({ image: `data:image/jpeg;base64,${selfie}`, width: 120, alignment: 'center' })
 content.push({ text: socials.name, style: 'name' })
-content.push({ text: socials.email, style: 'contact' })
 content.push({ text: 'About me', style: 'heading' })
 for (const para of en.home.about.split('\n')) {
   if (para.trim()) content.push({ text: para, margin: [0, 2, 0, 2] })
@@ -58,7 +57,6 @@ const docDefinition = {
   defaultStyle: { font: 'Roboto', fontSize: 10.5, lineHeight: 1.35 },
   styles: {
     name: { fontSize: 21, bold: true, alignment: 'center', margin: [0, 12, 0, 2] },
-    contact: { fontSize: 10, alignment: 'center', color: '#555555', margin: [0, 0, 0, 10] },
     heading: { fontSize: 14, bold: true, margin: [0, 18, 0, 8], decoration: 'underline' },
     entryTitle: { fontSize: 11.5, bold: true },
     bullet: { marginLeft: 14 },
