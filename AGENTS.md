@@ -15,7 +15,7 @@ Personal CV website. Fun side project, not a product — keep changes simple and
 
 ## Deploy
 
-Deploy by pushing to `master` — the `deploy.yml` GitHub Actions workflow runs lint, format check and tests, builds and publishes to GitHub Pages (no local steps, no `gh-pages` subtree). `dist/` is not committed. The workflow can also be re-run by hand from the Actions tab.
+Deploy by pushing to `master` — the `deploy.yml` GitHub Actions workflow runs lint, format check and tests, builds and publishes to GitHub Pages (no local steps). `dist/` is not committed. The workflow can also be re-run by hand from the Actions tab.
 
 Verify changes with `npm run lint`, `npm run format:check`, `npm run build`, `npm test`, and a manual check in `npm run dev`.
 
@@ -32,7 +32,7 @@ Verify changes with `npm run lint`, `npm run format:check`, `npm run build`, `np
 ## Structure
 
 - `src/views/` — route-level pages (homeView, experienceView, skillsView, projectsView)
-- `src/components/` — shared components (lowercase filenames: card, drawer, footer, gallery, languageSwitcher)
+- `src/components/` — shared components (lowercase filenames, e.g. `card.vue`, `sidebar.vue`)
 - `src/i18n/` — vue-i18n instance, locale handling (localStorage + browser detection)
 - `src/locales/` — translation dictionaries (en, sv, fr, de); all UI copy lives here, not hardcoded in components
 - `src/service/` — data providers (e.g. `socials.js`); prefer keeping content/data in services rather than hardcoding in components
@@ -44,7 +44,7 @@ Verify changes with `npm run lint`, `npm run format:check`, `npm run build`, `np
 - Plain JS (jsconfig.json), no TypeScript — don't introduce it unprompted
 - Use the `@` alias for imports from `src/`
 - Match existing component style (script setup vs options API) when editing a file
-- Don't add dependencies without asking first
+- Don't add dependencies without asking first: installing a package runs third-party install scripts and grows the bundle
 - Any new user-facing string must be added to all four locale files (en, sv, fr, de)
 - vue-i18n runs in legacy mode: dynamic values use list interpolation — `$t('key', [value])` with `'{0}'` in the message; named-object args (`$t('key', { n })`) throw "Invalid arguments"
 
