@@ -31,4 +31,3 @@ coverage
 *.tsbuildinfo
 vue.config.js
 
-/specs
