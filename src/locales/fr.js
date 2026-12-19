@@ -7,6 +7,7 @@ export default {
   common: {
     imageAlt: '{0} {1}',
     backToTop: 'Retour en haut',
+    back: 'Retour',
   },
 
   nav: {

@@ -10,7 +10,7 @@
       <i class="fa-solid" :class="isExpanded ? 'fa-xmark' : 'fa-bars'"></i>
     </button>
 
-    <div v-if="isExpanded" class="overlay"></div>
+    <div v-if="isExpanded" class="overlay" @click="collapse"></div>
 
     <nav class="sidebar" :class="{ expanded: isExpanded }">
       <ul>
@@ -19,7 +19,6 @@
             class="icon"
             :title="$t(item.labelKey)"
             :aria-label="$t(item.labelKey)"
-            :aria-expanded="isExpanded"
             @click="$router.push(item.path)"
           >
             <i :class="item.icon"></i>
@@ -37,13 +36,12 @@
             class="icon"
             :title="social.title"
             :aria-label="social.title"
-            :aria-expanded="isExpanded"
             @click="openSocial(social.href)"
           >
             <i :class="social.icon"></i>
           </button>
 
-          <a class="label" :href="social.href" target="_blank">
+          <a class="label" :href="social.href" target="_blank" rel="noopener noreferrer">
             {{ social.title }}
           </a>
         </li>
@@ -108,7 +106,7 @@ export default {
     },
 
     openSocial(href) {
-      window.open(href, '_blank')
+      window.open(href, '_blank', 'noopener')
     },
 
     collapse() {
@@ -160,6 +158,12 @@ export default {
   background-color: transparent;
 }
 
+@media (min-width: 769px) {
+  .overlay {
+    display: none;
+  }
+}
+
 .sidebar {
   position: fixed;
   top: 0;
@@ -197,10 +201,6 @@ export default {
   align-items: center;
   flex-shrink: 0;
   height: 42px;
-  float: none;
-  margin: 0;
-  border: none;
-  border-radius: 0;
 }
 
 .sidebar li:hover,
@@ -248,7 +248,6 @@ export default {
   padding: 0 0.75rem 0 0.25rem;
   border-radius: 0;
   color: var(--color-on-surface);
-  background-color: transparent;
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;

@@ -11,6 +11,7 @@ import card from '@/components/card.vue'
 import timeline from '@/components/timeline.vue'
 import timelineItem from '@/components/timelineItem.vue'
 import experience from '@/service/experience.js'
+import experienceImages from '@/service/experienceImages.js'
 
 export default {
   components: {
@@ -20,8 +21,13 @@ export default {
   },
 
   data() {
+    const images = experienceImages.getExperienceImages()
+
     return {
-      experience: experience.getExperience(),
+      experience: experience.getExperience().map((entry) => ({
+        ...entry,
+        image: images[entry.id],
+      })),
     }
   },
 }

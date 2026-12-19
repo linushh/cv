@@ -1,8 +1,7 @@
 @import './base.css';
 @import '@fortawesome/fontawesome-free/css/all.css';
 
-a,
-.green {
+a {
   text-decoration: none;
   color: var(--color-accent);
   transition: 0.4s;
@@ -14,48 +13,3 @@ a,
     background-color: var(--color-accent-soft);
   }
 }
-
-@media (max-width: 768px) {
-  /* Adjust styles for mobile here */
-  #app {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 1rem;
-    font-weight: normal;
-  }
-
-  body {
-    display: block; /* Switch from flex to block layout for simplicity */
-  }
-
-  /* Adjust font sizes, padding, or other dimensions as needed */
-  a,
-  .green {
-    padding: 2px; /* Slightly reduce padding */
-    font-size: smaller; /* Adjust font size for smaller screens */
-  }
-}
-
-/* #app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
-}
-
-@media (min-width: 1042px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
-
-  button {
-    background-color: white;
-  }
-} */

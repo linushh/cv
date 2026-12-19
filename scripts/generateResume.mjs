@@ -8,7 +8,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const en = (await import(new URL('../src/locales/en.js', import.meta.url))).default
 const socialsRaw = (await import(new URL('../src/service/socials.js', import.meta.url))).default
 const socials = socialsRaw.getSocials()
+const experience = (await import(new URL('../src/service/experience.js', import.meta.url))).default
 const selfie = fs.readFileSync(path.join(root, 'src/assets/profile.jpg'), 'base64')
+
+function resolveMessage(key) {
+  return key.split('.').reduce((message, part) => message[part], en)
+}
 
 const pdfmake = (await import('pdfmake')).default
 const vfs = (await import('pdfmake/build/vfs_fonts.js')).default
@@ -31,14 +36,18 @@ pdfmake.setLocalAccessPolicy((file) => {
 const content = []
 content.push({ image: `data:image/jpeg;base64,${selfie}`, width: 120, alignment: 'center' })
 content.push({ text: socials.name, style: 'name' })
-content.push({ text: 'About me', style: 'heading' })
+content.push({ text: en.home.aboutTitle, style: 'heading' })
 for (const para of en.home.about.split('\n')) {
   if (para.trim()) content.push({ text: para, margin: [0, 2, 0, 2] })
 }
-content.push({ text: 'Experience', style: 'heading' })
-for (const key of ['infobric', 'skolon', 'saab', 'bredakra']) {
-  content.push({ text: en.experience[`${key}Title`], style: 'entryTitle', margin: [0, 8, 0, 2] })
-  for (const line of en.experience[key].split('\n')) {
+content.push({ text: en.nav.experience, style: 'heading' })
+for (const entry of experience.getExperience()) {
+  content.push({
+    text: resolveMessage(entry.titleKey),
+    style: 'entryTitle',
+    margin: [0, 8, 0, 2],
+  })
+  for (const line of resolveMessage(entry.textKey).split('\n')) {
     if (!line.trim()) continue
     if (line.trim().startsWith('*')) {
       content.push({

@@ -1,7 +1,12 @@
 <template>
   <div v-if="images && images.length">
     <header class="gallery-header">
-      <button class="back-button pointer" @click="$emit('close')">
+      <button
+        class="back-button pointer"
+        :title="$t('common.back')"
+        :aria-label="$t('common.back')"
+        @click="$emit('close')"
+      >
         <i class="fa-solid fa-arrow-left"></i>
       </button>
       <h2 class="gallery-title">{{ title }}</h2>
@@ -21,8 +26,12 @@
     </div>
 
     <footer class="gallery-links">
-      <a v-if="frontend" :href="frontend" target="_blank">{{ frontendName }}</a>
-      <a v-if="backend" :href="backend" target="_blank">{{ backendName }}</a>
+      <a v-if="frontend" :href="frontend" target="_blank" rel="noopener noreferrer">{{
+        frontendName
+      }}</a>
+      <a v-if="backend" :href="backend" target="_blank" rel="noopener noreferrer">{{
+        backendName
+      }}</a>
     </footer>
 
     <div v-if="currentIndex !== null" class="modal" @click.self="closePreview">
@@ -39,7 +48,10 @@
           :src="image.src"
           :alt="$t('common.imageAlt', [title, index + 1])"
           :class="{ active: index === currentIndex }"
+          role="button"
+          tabindex="0"
           @click="openPreview(index)"
+          @keydown.enter="openPreview(index)"
         />
       </div>
     </div>
@@ -166,6 +178,17 @@ export default {
   justify-content: center;
   gap: var(--space-4);
   margin: 0 var(--space-4) var(--space-4) calc(var(--sidebar-width) + var(--space-4));
+}
+
+.gallery-links a {
+  display: inline-block;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius);
+  background-color: var(--color-surface-alt);
+}
+
+.gallery-links a:hover {
+  background-color: var(--color-surface-hover);
 }
 
 .modal {

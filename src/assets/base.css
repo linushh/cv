@@ -39,12 +39,10 @@
   --color-card: #282828;
   --color-card-text: #f0f0f0;
   --color-on-surface: #ffffff;
-  --color-anchor-bg: #212121;
   --color-paragraph: #d4d4d4;
   --color-accent: hsl(160, 70%, 45%);
   --color-accent-soft: hsla(160, 70%, 45%, 0.18);
   --color-on-accent: #0b1f17;
-  --color-chip-border: #3a4042;
   --color-icon-muted: #ffffff;
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
   --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.35);
@@ -70,12 +68,10 @@ body.light-mode {
   --color-card: #ffffff;
   --color-card-text: var(--color-text);
   --color-on-surface: #212427;
-  --color-anchor-bg: #e8e8e8;
   --color-paragraph: #212427;
   --color-accent: hsl(160, 100%, 26%);
   --color-accent-soft: hsla(160, 100%, 26%, 0.14);
   --color-on-accent: #ffffff;
-  --color-chip-border: #cfcfcf;
   --color-icon-muted: #212427;
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
   --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.16);
@@ -152,21 +148,6 @@ p {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-}
-
-li {
-  display: inline;
-  float: left;
-  margin: 2px;
-
-  border: solid 2px var(--color-chip-border);
-  border-radius: 4px;
-}
-
-a {
-  display: block;
-  padding: 8px;
-  background-color: var(--color-anchor-bg);
 }
 
 .visually-hidden {

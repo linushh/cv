@@ -7,10 +7,7 @@
 <style scoped>
 .timeline-item {
   display: block;
-  float: none;
   margin: 0 0 var(--space-4);
-  border: none;
-  border-radius: 0;
   position: relative;
 }
 

@@ -22,7 +22,7 @@
     </div>
 
     <Teleport to="body">
-      <div v-if="isPreviewOpen" class="modal" @click="closePreview">
+      <div v-if="isPreviewOpen" class="modal" @click.self="closePreview">
         <img :src="image" :alt="title" :class="imageVariant" />
       </div>
     </Teleport>

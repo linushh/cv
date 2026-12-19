@@ -1,11 +1,12 @@
 <template>
-  <img v-lazy="src" :width="width" :height="height" />
+  <img v-lazy="src" :alt="alt" :width="width" :height="height" />
 </template>
 
 <script>
 export default {
   props: {
     src: { type: String, default: '' },
+    alt: { type: String, default: '' },
     width: { type: [Number, String], default: null },
     height: { type: [Number, String], default: null },
   },

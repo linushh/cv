@@ -2,3 +2,5 @@ dist
 specs
 coverage
 package-lock.json
+.agent
+.sdd

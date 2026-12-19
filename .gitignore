@@ -32,3 +32,5 @@ coverage
 vue.config.js
 
 /specs
+/.agent
+/.sdd
