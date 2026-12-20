@@ -78,13 +78,16 @@ export default {
 
   data() {
     return {
-      isExpanded: false,
+      isExpanded:
+        window.innerWidth > 768 && sessionStorage.getItem('sidebarExpanded') === 'true',
     }
   },
 
   watch: {
     $route() {
-      this.collapse()
+      if (window.innerWidth <= 768) {
+        this.collapse()
+      }
     },
   },
 
@@ -103,6 +106,7 @@ export default {
 
     toggle() {
       this.isExpanded = !this.isExpanded
+      sessionStorage.setItem('sidebarExpanded', this.isExpanded)
     },
 
     openSocial(href) {
@@ -111,6 +115,7 @@ export default {
 
     collapse() {
       this.isExpanded = false
+      sessionStorage.setItem('sidebarExpanded', 'false')
     },
 
     onKeydown(event) {
