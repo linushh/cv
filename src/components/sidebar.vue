@@ -15,34 +15,30 @@
     <nav class="sidebar" :class="{ expanded: isExpanded }">
       <ul>
         <li v-for="item in items" :key="item.path" :class="{ active: isActive(item.path) }">
-          <button
-            class="icon"
+          <RouterLink
+            class="item"
+            :to="item.path"
             :title="$t(item.labelKey)"
             :aria-label="$t(item.labelKey)"
-            @click="$router.push(item.path)"
           >
-            <i :class="item.icon"></i>
-          </button>
-
-          <RouterLink class="label" :to="item.path">
-            {{ $t(item.labelKey) }}
+            <i class="icon" :class="item.icon" aria-hidden="true"></i>
+            <span class="label">{{ $t(item.labelKey) }}</span>
           </RouterLink>
         </li>
 
         <li class="divider"></li>
 
         <li v-for="social in socials" :key="social.title">
-          <button
-            class="icon"
+          <a
+            class="item"
+            :href="social.href"
+            target="_blank"
+            rel="noopener noreferrer"
             :title="social.title"
             :aria-label="social.title"
-            @click="openSocial(social.href)"
           >
-            <i :class="social.icon"></i>
-          </button>
-
-          <a class="label" :href="social.href" target="_blank" rel="noopener noreferrer">
-            {{ social.title }}
+            <i class="icon" :class="social.icon" aria-hidden="true"></i>
+            <span class="label">{{ social.title }}</span>
           </a>
         </li>
 
@@ -107,10 +103,6 @@ export default {
     toggle() {
       this.isExpanded = !this.isExpanded
       sessionStorage.setItem('sidebarExpanded', this.isExpanded)
-    },
-
-    openSocial(href) {
-      window.open(href, '_blank', 'noopener')
     },
 
     collapse() {
@@ -227,17 +219,35 @@ export default {
   background-color: var(--color-surface-hover);
 }
 
+.item {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-on-surface);
+}
+
+.item:hover {
+  background-color: transparent;
+}
+
 .icon {
   display: flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 var(--sidebar-width);
   height: 100%;
+  color: var(--color-icon-muted);
+  font-size: var(--font-size-md);
+}
+
+button.icon {
   padding: 0;
   border: none;
   background-color: transparent;
-  color: var(--color-icon-muted);
-  font-size: var(--font-size-md);
   cursor: pointer;
 }
 
@@ -251,7 +261,6 @@ export default {
   flex: 1;
   height: 100%;
   padding: 0 0.75rem 0 0.25rem;
-  border-radius: 0;
   color: var(--color-on-surface);
   white-space: nowrap;
   opacity: 0;
@@ -260,11 +269,6 @@ export default {
   transition:
     opacity 0.2s ease,
     transform 0.2s ease;
-}
-
-.label:hover {
-  color: var(--color-on-surface);
-  background-color: transparent;
 }
 
 .sidebar.expanded .label {

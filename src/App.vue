@@ -90,7 +90,7 @@ export default {
 }
 
 .body-size {
-  min-height: calc(100vh - 93px);
+  min-height: 100vh;
   padding-top: var(--topbar-height);
 }
 
