@@ -16,7 +16,7 @@
     </section>
 
     <div class="home-layout">
-      <card :text="$t('home.about')" :title="$t('home.aboutTitle')" />
+      <card :text="$t('home.about')" :title="$t('home.aboutTitle')" title-highlight />
     </div>
   </div>
 </template>
@@ -74,13 +74,13 @@ export default {
 }
 
 .hero-name {
-  color: var(--color-heading);
+  color: var(--hl-hero-name);
   font-size: var(--font-size-hero);
   line-height: 1.15;
 }
 
 .hero-role {
-  color: var(--color-accent);
+  color: var(--hl-hero-role);
   font-size: var(--font-size-lg);
 }
 

@@ -1,6 +1,13 @@
 <template>
   <div class="tag-list">
-    <span v-for="tag in tags" :key="tag" class="tag" :class="variant">{{ tag }}</span>
+    <span
+      v-for="(tag, index) in tags"
+      :key="tag"
+      class="tag"
+      :class="variant"
+      :style="colorful ? tagColor(index) : null"
+      >{{ tag }}</span
+    >
   </div>
 </template>
 
@@ -12,6 +19,13 @@ export default {
       type: String,
       default: 'accent',
       validator: (value) => ['accent', 'overlay'].includes(value),
+    },
+    colorful: { type: Boolean, default: false },
+  },
+
+  methods: {
+    tagColor(index) {
+      return { color: `var(--hl-tag-${(index % 6) + 1})` }
     },
   },
 }

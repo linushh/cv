@@ -47,7 +47,7 @@ export default {
   background-color: var(--color-surface-alt);
   border: none;
   border-radius: var(--radius);
-  color: var(--color-on-surface);
+  color: var(--hl-scroll-icon);
   font-size: 1.1rem;
   padding: 0.6rem 0.8rem;
   cursor: pointer;

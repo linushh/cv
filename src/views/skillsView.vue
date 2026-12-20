@@ -1,6 +1,6 @@
 <template>
   <div class="background-color">
-    <tagList :tags="skills.map((skill) => skill.title)" class="skill-tags" />
+    <tagList :tags="skills.map((skill) => skill.title)" class="skill-tags" colorful />
 
     <cardGrid :columns="2">
       <card
@@ -10,6 +10,7 @@
         :title="skill.title"
         :text="$t(skill.textKey)"
         image-variant="logo"
+        title-highlight
       />
     </cardGrid>
   </div>

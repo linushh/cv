@@ -11,7 +11,12 @@
 
     <timeline class="bottom-margin">
       <timelineItem v-for="entry in experience" :key="entry.id">
-        <card :image="entry.image" :title="$t(entry.titleKey)" :text="$t(entry.textKey)" />
+        <card
+          :image="entry.image"
+          :title="$t(entry.titleKey)"
+          :text="$t(entry.textKey)"
+          title-highlight
+        />
       </timelineItem>
     </timeline>
   </div>

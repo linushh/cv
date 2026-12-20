@@ -4,10 +4,10 @@
     <p class="text">{{ text }}</p>
 
     <h4 class="subtitle">{{ technologiesTitle }}</h4>
-    <tagList :tags="technologies" />
+    <tagList :tags="technologies" colorful />
 
     <h4 class="subtitle">{{ practicesTitle }}</h4>
-    <tagList :tags="practices" />
+    <tagList :tags="practices" colorful />
   </section>
 </template>
 
@@ -39,7 +39,7 @@ export default {
 }
 
 .title {
-  color: var(--color-heading);
+  color: var(--hl-section-title);
   font-size: var(--font-size-lg);
   margin-bottom: var(--space-2);
 }
@@ -50,7 +50,7 @@ export default {
 }
 
 .subtitle {
-  color: var(--color-heading);
+  color: var(--hl-subtitle);
   font-size: var(--font-size-md);
   margin: var(--space-4) 0 var(--space-2);
 }

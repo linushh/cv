@@ -13,7 +13,7 @@
     />
 
     <div class="container">
-      <h4>
+      <h4 :style="titleHighlight ? { color: 'var(--hl-title)' } : null">
         <b>
           {{ title }}
         </b>
@@ -44,6 +44,7 @@ export default {
       default: 'photo',
       validator: (value) => ['photo', 'logo'].includes(value),
     },
+    titleHighlight: { type: Boolean, default: false },
   },
 
   data() {

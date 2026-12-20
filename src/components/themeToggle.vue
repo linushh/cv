@@ -26,10 +26,17 @@ export default {
   background-color: var(--color-surface-alt);
   border: none;
   border-radius: var(--radius);
-  color: var(--color-accent);
   font-size: 1rem;
   padding: 0.3rem 0.55rem;
   cursor: pointer;
+}
+
+.theme-toggle .fa-sun {
+  color: var(--hl-sun);
+}
+
+.theme-toggle .fa-moon {
+  color: var(--hl-moon);
 }
 
 .theme-toggle:hover {

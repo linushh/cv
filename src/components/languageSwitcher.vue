@@ -46,7 +46,7 @@ export default {
 .icon {
   position: absolute;
   left: 0.6rem;
-  color: var(--color-accent);
+  color: var(--hl-lang-icon);
   pointer-events: none;
 }
 
@@ -55,7 +55,7 @@ export default {
   background-color: var(--color-surface-alt);
   border: 1px solid transparent;
   border-radius: var(--radius);
-  color: var(--color-on-surface);
+  color: var(--hl-lang-text);
   cursor: pointer;
   font: inherit;
   padding: 0.3rem 0.6rem 0.3rem 2rem;

@@ -5,6 +5,7 @@
       :title="$t('nav.menu')"
       :aria-label="$t('nav.menu')"
       :aria-expanded="isExpanded"
+      :style="{ color: 'var(--hl-burger-icon)' }"
       @click="toggle"
     >
       <i class="fa-solid" :class="isExpanded ? 'fa-xmark' : 'fa-bars'"></i>
@@ -14,21 +15,25 @@
 
     <nav class="sidebar" :class="{ expanded: isExpanded }">
       <ul>
-        <li v-for="item in items" :key="item.path" :class="{ active: isActive(item.path) }">
+        <li
+          v-for="(item, index) in items"
+          :key="item.path"
+          :class="{ active: isActive(item.path) }"
+        >
           <RouterLink
             class="item"
             :to="item.path"
             :title="$t(item.labelKey)"
             :aria-label="$t(item.labelKey)"
           >
-            <i class="icon" :class="item.icon" aria-hidden="true"></i>
-            <span class="label">{{ $t(item.labelKey) }}</span>
+            <i class="icon" :class="item.icon" aria-hidden="true" :style="iconColor(index)"></i>
+            <span class="label" :style="navColor(index)">{{ $t(item.labelKey) }}</span>
           </RouterLink>
         </li>
 
         <li class="divider"></li>
 
-        <li v-for="social in socials" :key="social.title">
+        <li v-for="(social, index) in socials" :key="social.title">
           <a
             class="item"
             :href="social.href"
@@ -37,8 +42,8 @@
             :title="social.title"
             :aria-label="social.title"
           >
-            <i class="icon" :class="social.icon" aria-hidden="true"></i>
-            <span class="label">{{ social.title }}</span>
+            <i class="icon" :class="social.icon" aria-hidden="true" :style="iconColor(index)"></i>
+            <span class="label" :style="navColor(index)">{{ social.title }}</span>
           </a>
         </li>
 
@@ -48,6 +53,7 @@
             :title="$t('nav.menu')"
             :aria-label="$t('nav.menu')"
             :aria-expanded="isExpanded"
+            :style="{ color: 'var(--hl-toggle-icon)' }"
             @click="toggle"
           >
             <i class="fa-solid" :class="isExpanded ? 'fa-chevron-left' : 'fa-chevron-right'"></i>
@@ -74,8 +80,7 @@ export default {
 
   data() {
     return {
-      isExpanded:
-        window.innerWidth > 768 && sessionStorage.getItem('sidebarExpanded') === 'true',
+      isExpanded: window.innerWidth > 768 && sessionStorage.getItem('sidebarExpanded') === 'true',
     }
   },
 
@@ -98,6 +103,14 @@ export default {
   methods: {
     isActive(path) {
       return this.$route.path === path
+    },
+
+    navColor(index) {
+      return { color: `var(--hl-nav-${(index % 6) + 1})` }
+    },
+
+    iconColor(index) {
+      return { color: `var(--hl-icon-${(index % 6) + 1})` }
     },
 
     toggle() {

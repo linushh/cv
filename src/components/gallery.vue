@@ -153,7 +153,7 @@ export default {
 }
 
 .gallery-title {
-  color: var(--color-heading);
+  color: var(--hl-section-title);
 }
 
 .image-grid {
