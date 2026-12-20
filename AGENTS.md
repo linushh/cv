@@ -21,7 +21,7 @@ See [structure.md](.agent/wiki/rules/structure.md).
 
 ## Conventions
 
-Plain JS (no TS) · `@` alias for imports · match existing file style · no new deps without asking
+Plain JS (no TS) · `@` alias for imports · match existing file style · no new deps without asking · no co-author trailers in git commits
 See [conventions.md](.agent/wiki/rules/conventions.md).
 
 ## i18n
