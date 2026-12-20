@@ -200,7 +200,7 @@ export default {
   height: 42px;
 }
 
-.sidebar li:hover,
+.sidebar li:not(.toggle):hover,
 .sidebar li.active {
   background-color: var(--color-surface-hover);
 }
@@ -211,6 +211,15 @@ export default {
 
 .sidebar li.toggle {
   margin-top: auto;
+}
+
+.sidebar li.toggle .icon {
+  border-radius: var(--radius);
+}
+
+.sidebar li.toggle .icon:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-on-surface);
 }
 
 .sidebar li.divider {
@@ -251,7 +260,7 @@ button.icon {
   cursor: pointer;
 }
 
-.sidebar li:hover .icon {
+.sidebar li:not(.toggle):hover .icon {
   color: var(--color-on-surface);
 }
 
