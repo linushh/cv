@@ -9,11 +9,13 @@
   <div class="body-size">
     <sidebar :socials="socialLinks" :items="navItems" />
 
-    <RouterView v-slot="{ Component }">
-      <Transition name="page" mode="out-in">
-        <component :is="Component" />
-      </Transition>
-    </RouterView>
+    <main>
+      <RouterView v-slot="{ Component }">
+        <Transition name="page" mode="out-in">
+          <component :is="Component" />
+        </Transition>
+      </RouterView>
+    </main>
   </div>
 
   <scrollToTop />
@@ -39,9 +41,9 @@ export default {
 
   data() {
     return {
-      socials: socials.getSocials(),
-      socialLinks: socials.getSocialLinks(),
-      navItems: nav.getNavItems(),
+      owner: socials.name,
+      socialLinks: socials.socialLinks,
+      navItems: nav,
     }
   },
 
@@ -51,7 +53,7 @@ export default {
         navItems: this.navItems,
         path: this.$route.path,
         translate: this.$t,
-        name: this.socials.name,
+        name: this.owner,
       })
     },
   },

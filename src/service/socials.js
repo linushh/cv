@@ -1,23 +1,12 @@
 const github = 'https://github.com/linushh'
 const linkedIn = 'https://www.linkedin.com/in/linus-h%C3%A5kansson-4584ab251'
-const name = 'Linus Håkansson'
 
-function getSocials() {
-  return {
-    github,
-    linkedIn,
-    name,
-  }
-}
-
-function getSocialLinks() {
-  return [
-    { title: 'Github', href: github, icon: 'fa-brands fa-github' },
-    { title: 'LinkedIn', href: linkedIn, icon: 'fa-brands fa-linkedin' },
-  ]
-}
+const socialLinks = [
+  { title: 'Github', href: github, icon: 'fa-brands fa-github' },
+  { title: 'LinkedIn', href: linkedIn, icon: 'fa-brands fa-linkedin' },
+]
 
 export default {
-  getSocials,
-  getSocialLinks,
+  name: 'Linus Håkansson',
+  socialLinks,
 }

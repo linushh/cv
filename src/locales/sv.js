@@ -53,22 +53,21 @@ Jag hoppas att du hittar något intressant här, och tveka inte att kontakta mig
     internshipsHeading: 'Praktik',
     otherHeading: 'Övrigt',
     infobricTitle: 'Infobric Hyrma AB – Fullstackutvecklare, mars 2025 – nu',
-    infobricText: `Utvecklar Hyrma-plattformen, en av Sveriges ledande SaaS-lösningar för uthyrningsbranschen.
+    infobric: `Utvecklar Hyrma-plattformen, en av Sveriges ledande SaaS-lösningar för uthyrningsbranschen.
 * Optimerat en Excel-export av stora kundmängder genom att ersätta upprepade databasfrågor med batchhämtning, vilket minskade nedladdningstiden från flera minuter (ibland utan att den slutfördes) till under 10 sekunder.
 * Byggt en integration mot kreditupplysningsföretaget Syna som låter plattformens företagskunder se om deras kunder har betalningsanmärkningar direkt i systemet.
 * Byggt integrationer mot ekonomisystemen Fortnox och Briox för att koppla ihop Hyrma med kundernas bokföring.`,
     nackademinTitle: 'Nackademin – Javautvecklare, YH-utbildning på distans, 2022–2024',
-    nackademinText:
+    nackademin:
       'Inriktning mot Java, backend- och frontendutveckling, databaser, DevOps och IT-säkerhet.',
     skolonTitle: 'Skolon AB – Fullstackutvecklare (LIA), 2023',
-    skolonText:
+    skolon:
       'Utvecklade API:er och integrationer mot EdTech-sektorn, från buggfixar till nya funktioner. Allt arbete gick igenom kodgranskning.',
     saabTitle: 'Saab AB – IT-säkerhetsspecialist (LIA), 2023',
-    saabText:
-      'Arbetade med IT-säkerhet under en IT-säkerhetsarkitekt och lärde mig principer och taktiker inom informationssäkerhet.',
+    saab: 'Arbetade med IT-säkerhet under en IT-säkerhetsarkitekt och lärde mig principer och taktiker inom informationssäkerhet.',
     fritidsgardTitle: 'Fritidsgård – arbete med ungdomar',
     bredakraTitle: 'Bredåkra – Säsongsarbete',
-    bredakraText: 'Park- och kyrkogårdsförvaltning i Kallinge.',
+    bredakra: 'Park- och kyrkogårdsförvaltning i Kallinge.',
   },
 
   skills: {

@@ -6,8 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const locales = ['en', 'sv', 'fr', 'de']
-const socialsRaw = (await import(new URL('../src/service/socials.js', import.meta.url))).default
-const socials = socialsRaw.getSocials()
+const socials = (await import(new URL('../src/service/socials.js', import.meta.url))).default
 const resumeContent = (await import(new URL('../src/service/resumeContent.js', import.meta.url)))
   .default
 const selfie = fs.readFileSync(path.join(root, 'src/assets/profile.jpg'), 'base64')
@@ -63,7 +62,7 @@ for (const locale of locales) {
 
   content.push({ text: messages.nav.experience, style: 'heading' })
   let currentSection = null
-  for (const entry of resumeContent.getEntries()) {
+  for (const entry of resumeContent) {
     if (entry.sectionKey && entry.sectionKey !== currentSection) {
       content.push({ text: resolveMessage(entry.sectionKey), style: 'heading' })
       currentSection = entry.sectionKey

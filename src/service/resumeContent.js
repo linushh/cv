@@ -5,25 +5,25 @@ const entries = [
   {
     id: 'infobric',
     titleKey: 'resume.infobricTitle',
-    textKey: 'resume.infobricText',
+    textKey: 'resume.infobric',
   },
   {
     id: 'nackademin',
     sectionKey: 'resume.educationHeading',
     titleKey: 'resume.nackademinTitle',
-    textKey: 'resume.nackademinText',
+    textKey: 'resume.nackademin',
   },
   {
     id: 'skolon',
     sectionKey: 'resume.internshipsHeading',
     titleKey: 'resume.skolonTitle',
-    textKey: 'resume.skolonText',
+    textKey: 'resume.skolon',
   },
   {
     id: 'saab',
     sectionKey: 'resume.internshipsHeading',
     titleKey: 'resume.saabTitle',
-    textKey: 'resume.saabText',
+    textKey: 'resume.saab',
   },
   {
     id: 'fritidsgard',
@@ -34,14 +34,8 @@ const entries = [
     id: 'bredakra',
     sectionKey: 'resume.otherHeading',
     titleKey: 'resume.bredakraTitle',
-    textKey: 'resume.bredakraText',
+    textKey: 'resume.bredakra',
   },
 ]
 
-function getEntries() {
-  return entries
-}
-
-export default {
-  getEntries,
-}
+export default entries

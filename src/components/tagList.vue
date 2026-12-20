@@ -5,13 +5,15 @@
       :key="tag"
       class="tag"
       :class="variant"
-      :style="colorful ? tagColor(index) : null"
+      :style="colorful ? rainbowColor(index) : null"
       >{{ tag }}</span
     >
   </div>
 </template>
 
 <script>
+import { rainbowColor } from '@/service/rainbow'
+
 export default {
   props: {
     tags: { type: Array, default: () => [] },
@@ -24,9 +26,7 @@ export default {
   },
 
   methods: {
-    tagColor(index) {
-      return { color: `var(--hl-tag-${(index % 6) + 1})` }
-    },
+    rainbowColor,
   },
 }
 </script>

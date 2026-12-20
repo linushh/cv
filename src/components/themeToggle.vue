@@ -1,6 +1,6 @@
 <template>
   <button
-    class="theme-toggle touch-target"
+    class="theme-toggle touch-target surface-button"
     :title="$t('header.switchTheme')"
     :aria-label="$t('header.switchTheme')"
     @click="themeStore.toggle()"
@@ -23,9 +23,6 @@ export default {
 
 <style scoped>
 .theme-toggle {
-  background-color: var(--color-surface-alt);
-  border: none;
-  border-radius: var(--radius);
   font-size: 1rem;
   padding: 0.3rem 0.55rem;
   cursor: pointer;
@@ -37,9 +34,5 @@ export default {
 
 .theme-toggle .fa-moon {
   color: var(--hl-moon);
-}
-
-.theme-toggle:hover {
-  background-color: var(--color-surface-hover);
 }
 </style>

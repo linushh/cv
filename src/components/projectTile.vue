@@ -1,12 +1,5 @@
 <template>
-  <div
-    class="project-tile"
-    role="button"
-    tabindex="0"
-    @click="$emit('open')"
-    @keydown.enter="$emit('open')"
-    @keydown.space.prevent="$emit('open')"
-  >
+  <div v-keyboard-activate="open" class="project-tile" @click="open">
     <lazyImage v-if="cover" :src="cover" alt="" class="cover" />
 
     <div class="overlay">
@@ -32,6 +25,12 @@ export default {
   },
 
   emits: ['open'],
+
+  methods: {
+    open() {
+      this.$emit('open')
+    },
+  },
 }
 </script>
 

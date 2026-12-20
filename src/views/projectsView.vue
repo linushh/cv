@@ -11,16 +11,7 @@
     />
   </div>
 
-  <gallery
-    v-else
-    :title="$t(activeProject.titleKey)"
-    :images="activeProject.images"
-    :frontend="activeProject.frontend"
-    :frontend-name="activeProject.frontend ? $t(activeProject.frontendNameKey) : ''"
-    :backend="activeProject.backend"
-    :backend-name="activeProject.backend ? $t(activeProject.backendNameKey) : ''"
-    @close="activeProject = null"
-  />
+  <gallery v-else :project="activeProject" @close="activeProject = null" />
 </template>
 
 <script>
@@ -36,7 +27,7 @@ export default {
 
   data() {
     return {
-      projects: projects.getProjects(),
+      projects,
       activeProject: null,
     }
   },
@@ -49,7 +40,7 @@ export default {
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: var(--space-4);
   margin: var(--space-4);
-  margin-left: calc(var(--sidebar-width) + var(--space-4));
+  margin-left: var(--content-gutter);
 }
 
 @media (max-width: 768px) {

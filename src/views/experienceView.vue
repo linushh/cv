@@ -43,12 +43,12 @@ export default {
     const images = experienceImages.getExperienceImages()
 
     return {
-      experience: experience.getExperience().map((entry) => ({
+      experience: experience.map((entry) => ({
         ...entry,
         image: images[entry.id],
       })),
-      technologies: goodToKnowData.getTechnologies(),
-      practices: goodToKnowData.getPractices(),
+      technologies: goodToKnowData.technologies,
+      practices: goodToKnowData.practices,
     }
   },
 }

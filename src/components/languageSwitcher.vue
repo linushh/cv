@@ -2,7 +2,7 @@
   <div class="language-switcher">
     <i class="fa-solid fa-globe icon" aria-hidden="true"></i>
     <select
-      class="language-select touch-target"
+      class="language-select touch-target surface-button"
       :aria-label="$t('header.language')"
       :value="currentLocale"
       @change="setLocale($event.target.value)"
@@ -52,16 +52,10 @@ export default {
 
 .language-select {
   appearance: none;
-  background-color: var(--color-surface-alt);
   border: 1px solid transparent;
-  border-radius: var(--radius);
   color: var(--hl-lang-text);
   cursor: pointer;
   font: inherit;
   padding: 0.3rem 0.6rem 0.3rem 2rem;
-}
-
-.language-select:hover {
-  background-color: var(--color-surface-hover);
 }
 </style>

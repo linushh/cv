@@ -53,22 +53,21 @@ Ich hoffe, du findest hier etwas Interessantes, und zögere nicht, mich zu konta
     internshipsHeading: 'Praktika',
     otherHeading: 'Sonstiges',
     infobricTitle: 'Infobric Hyrma AB – Fullstack-Entwickler, März 2025 – heute',
-    infobricText: `Entwickle die Hyrma-Plattform, eine der führenden SaaS-Lösungen Schwedens für die Vermietungsbranche.
+    infobric: `Entwickle die Hyrma-Plattform, eine der führenden SaaS-Lösungen Schwedens für die Vermietungsbranche.
 * Optimiert einen Excel-Export großer Kundenmengen, indem wiederholte Datenbankabfragen durch Batch-Abrufe ersetzt wurden – die Downloadzeit sank von mehreren Minuten (teilweise ohne Abschluss) auf unter 10 Sekunden.
 * Gebaut eine Integration mit dem Kreditauskunftsunternehmen Syna, mit der Firmenkunden der Plattform direkt im System sehen können, ob ihre Kunden Zahlungsausfälle haben.
 * Gebaut Integrationen mit den Buchhaltungssystemen Fortnox und Briox, um Hyrma mit der Buchhaltung der Kunden zu verbinden.`,
     nackademinTitle: 'Nackademin – Java-Entwickler, Berufsausbildung (YH) remote, 2022–2024',
-    nackademinText:
+    nackademin:
       'Schwerpunkt auf Java, Backend- und Frontend-Entwicklung, Datenbanken, DevOps und IT-Sicherheit.',
     skolonTitle: 'Skolon AB – Fullstack-Entwickler (LIA), 2023',
-    skolonText:
+    skolon:
       'APIs und Integrationen für den EdTech-Bereich entwickelt, von Bugfixes bis zu neuen Funktionen. Alle Arbeiten durchliefen ein Code-Review.',
     saabTitle: 'Saab AB – IT-Sicherheitsspezialist (LIA), 2023',
-    saabText:
-      'Im Bereich IT-Sicherheit unter einem IT-Sicherheitsarchitekten gearbeitet und Grundsätze und Taktiken der Informationssicherheit gelernt.',
+    saab: 'Im Bereich IT-Sicherheit unter einem IT-Sicherheitsarchitekten gearbeitet und Grundsätze und Taktiken der Informationssicherheit gelernt.',
     fritidsgardTitle: 'Jugendzentrum – Arbeit mit Jugendlichen',
     bredakraTitle: 'Bredåkra – Saisonarbeit',
-    bredakraText: 'Park- und Friedhofspflege in Kallinge.',
+    bredakra: 'Park- und Friedhofspflege in Kallinge.',
   },
 
   skills: {

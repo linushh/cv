@@ -37,6 +37,8 @@ const i18n = createI18n({
   messages,
 })
 
-setLocale(i18n.global.locale)
+// Set the lang attribute only — don't persist the auto-detected locale to
+// localStorage until the user explicitly picks a language via setLocale().
+document.documentElement.setAttribute('lang', i18n.global.locale)
 
 export default i18n

@@ -58,10 +58,4 @@ const skills = [
   },
 ]
 
-function getSkills() {
-  return skills
-}
-
-export default {
-  getSkills,
-}
+export default skills

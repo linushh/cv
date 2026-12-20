@@ -49,6 +49,16 @@ describe('locale detection', () => {
 
     expect(i18n.global.locale).toBe('en')
   })
+
+  it('does not persist the auto-detected locale on first visit', async () => {
+    stubBrowserLanguage('de-DE')
+
+    const i18n = await importI18n()
+
+    expect(i18n.global.locale).toBe('de')
+    expect(localStorage.getItem('locale')).toBeNull()
+    expect(document.documentElement.getAttribute('lang')).toBe('de')
+  })
 })
 
 describe('setLocale', () => {

@@ -1,7 +1,7 @@
 <template>
   <div class="sidebar-root">
     <button
-      class="burger"
+      class="burger surface-button"
       :title="$t('nav.menu')"
       :aria-label="$t('nav.menu')"
       :aria-expanded="isExpanded"
@@ -26,8 +26,8 @@
             :title="$t(item.labelKey)"
             :aria-label="$t(item.labelKey)"
           >
-            <i class="icon" :class="item.icon" aria-hidden="true" :style="iconColor(index)"></i>
-            <span class="label" :style="navColor(index)">{{ $t(item.labelKey) }}</span>
+            <i class="icon" :class="item.icon" aria-hidden="true" :style="rainbowColor(index)"></i>
+            <span class="label" :style="rainbowColor(index)">{{ $t(item.labelKey) }}</span>
           </RouterLink>
         </li>
 
@@ -42,8 +42,13 @@
             :title="social.title"
             :aria-label="social.title"
           >
-            <i class="icon" :class="social.icon" aria-hidden="true" :style="iconColor(index)"></i>
-            <span class="label" :style="navColor(index)">{{ social.title }}</span>
+            <i
+              class="icon"
+              :class="social.icon"
+              aria-hidden="true"
+              :style="rainbowColor(index)"
+            ></i>
+            <span class="label" :style="rainbowColor(index)">{{ social.title }}</span>
           </a>
         </li>
 
@@ -65,6 +70,8 @@
 </template>
 
 <script>
+import { rainbowColor } from '@/service/rainbow'
+
 export default {
   props: {
     socials: {
@@ -101,16 +108,10 @@ export default {
   },
 
   methods: {
+    rainbowColor,
+
     isActive(path) {
       return this.$route.path === path
-    },
-
-    navColor(index) {
-      return { color: `var(--hl-nav-${(index % 6) + 1})` }
-    },
-
-    iconColor(index) {
-      return { color: `var(--hl-icon-${(index % 6) + 1})` }
     },
 
     toggle() {
@@ -149,15 +150,8 @@ export default {
   min-width: var(--touch-target);
   min-height: var(--touch-target);
   padding: 0.45rem 0.7rem;
-  border: none;
-  border-radius: var(--radius);
-  background-color: var(--color-surface-alt);
   font-size: 1.1rem;
   cursor: pointer;
-}
-
-.burger:hover {
-  background-color: var(--color-surface-hover);
 }
 
 .overlay {
@@ -245,7 +239,6 @@ export default {
   flex: 1;
   height: 100%;
   min-width: 0;
-  padding: 0;
   overflow: hidden;
 }
 

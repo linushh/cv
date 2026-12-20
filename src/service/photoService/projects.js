@@ -3,11 +3,8 @@ import sunbotCover from '@/assets/imgSunbotJs/sunbot-commands.png'
 
 import todoImages from '@/service/photoService/todoGallery.js'
 import sunbotImages from '@/service/photoService/sunbotGallery.js'
-import github from '@/service/photoService/github.js'
-import sunbotGithub from '@/service/photoService/sunbotjsGithub.js'
-
-const todoLinks = github.getProjects()
-const sunbotLink = sunbotGithub.getProject()
+import todoLinks from '@/service/photoService/github.js'
+import sunbotLink from '@/service/photoService/sunbotjsGithub.js'
 
 const projects = [
   {
@@ -28,16 +25,10 @@ const projects = [
     tags: ['JavaScript', 'Discord'],
     images: sunbotImages,
     frontend: null,
-    backend: sunbotLink.sunbotJs,
+    backend: sunbotLink,
     frontendNameKey: null,
     backendNameKey: 'projects.sunbotBackendName',
   },
 ]
 
-function getProjects() {
-  return projects
-}
-
-export default {
-  getProjects,
-}
+export default projects

@@ -53,22 +53,21 @@ I hope you find something interesting here and do not hesitate to contact me if 
     internshipsHeading: 'Internships',
     otherHeading: 'Other',
     infobricTitle: 'Infobric Hyrma AB – Fullstack Developer, March 2025 – present',
-    infobricText: `Developing the Hyrma platform, one of Sweden's leading SaaS solutions for the rental industry.
+    infobric: `Developing the Hyrma platform, one of Sweden's leading SaaS solutions for the rental industry.
 * Optimized an Excel export of large customer datasets by replacing repeated database queries with batch fetching, cutting the download time from several minutes (sometimes without completing) to under 10 seconds.
 * Built an integration with the credit reporting agency Syna that lets the platform's business customers see whether their customers have payment defaults, directly in the system.
 * Built integrations with the accounting systems Fortnox and Briox to connect Hyrma with the customers' bookkeeping.`,
     nackademinTitle: 'Nackademin – Java Developer, vocational college (YH), remote, 2022–2024',
-    nackademinText:
+    nackademin:
       'Focused on Java, backend and frontend development, databases, DevOps and IT security.',
     skolonTitle: 'Skolon AB – Fullstack Developer (LIA), 2023',
-    skolonText:
+    skolon:
       'Developed APIs and integrations towards the EdTech sector, from bug fixes to new features. All work went through code review.',
     saabTitle: 'Saab AB – IT Security Specialist (LIA), 2023',
-    saabText:
-      'Worked with IT security under an IT security architect and learned the principles and tactics of information security.',
+    saab: 'Worked with IT security under an IT security architect and learned the principles and tactics of information security.',
     fritidsgardTitle: 'Youth center – work with young people',
     bredakraTitle: 'Bredåkra – Seasonal work',
-    bredakraText: 'Park and cemetery maintenance in Kallinge.',
+    bredakra: 'Park and cemetery maintenance in Kallinge.',
   },
 
   skills: {

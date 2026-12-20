@@ -2,7 +2,7 @@
   <div v-if="images && images.length">
     <header class="gallery-header">
       <button
-        class="back-button pointer"
+        class="back-button surface-button"
         :title="$t('common.back')"
         :aria-label="$t('common.back')"
         @click="$emit('close')"
@@ -16,74 +16,70 @@
       <lazyImage
         v-for="(image, index) in images"
         :key="index"
+        v-keyboard-activate="() => openPreview(index)"
         :src="image.src"
         :alt="$t('common.imageAlt', [title, index + 1])"
-        role="button"
-        tabindex="0"
         @click="openPreview(index)"
-        @keydown.enter="openPreview(index)"
-        @keydown.space.prevent="openPreview(index)"
       />
     </div>
 
     <footer class="gallery-links">
-      <a v-if="frontend" :href="frontend" target="_blank" rel="noopener noreferrer">{{
-        frontendName
-      }}</a>
-      <a v-if="backend" :href="backend" target="_blank" rel="noopener noreferrer">{{
-        backendName
-      }}</a>
+      <a
+        v-if="project.frontend"
+        class="surface-button"
+        :href="project.frontend"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ $t(project.frontendNameKey) }}</a
+      >
+      <a
+        v-if="project.backend"
+        class="surface-button"
+        :href="project.backend"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ $t(project.backendNameKey) }}</a
+      >
     </footer>
 
-    <Teleport to="body">
-      <div
-        v-if="currentIndex !== null"
-        ref="modal"
-        class="modal"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="title"
-        tabindex="-1"
-        @click.self="closePreview"
-      >
-        <img
-          :src="images[currentIndex].src"
-          :alt="$t('common.imageAlt', [title, currentIndex + 1])"
-          class="preview"
-        />
+    <imagePreviewModal
+      :open="currentIndex !== null"
+      :label="title"
+      cycle-focus
+      navigable
+      @close="closePreview"
+      @navigate="onNavigate"
+    >
+      <img
+        :src="images[currentIndex].src"
+        :alt="$t('common.imageAlt', [title, currentIndex + 1])"
+        class="preview"
+      />
 
-        <div class="filmstrip">
-          <img
-            v-for="(image, index) in images"
-            :key="index"
-            :src="image.src"
-            :alt="$t('common.imageAlt', [title, index + 1])"
-            :class="{ active: index === currentIndex }"
-            role="button"
-            tabindex="0"
-            @click="openPreview(index)"
-            @keydown.enter="openPreview(index)"
-            @keydown.space.prevent="openPreview(index)"
-          />
-        </div>
+      <div class="filmstrip">
+        <img
+          v-for="(image, index) in images"
+          :key="index"
+          v-keyboard-activate="() => openPreview(index)"
+          :src="image.src"
+          :alt="$t('common.imageAlt', [title, index + 1])"
+          :class="{ active: index === currentIndex }"
+          @click="openPreview(index)"
+        />
       </div>
-    </Teleport>
+    </imagePreviewModal>
   </div>
 </template>
 
 <script>
 import lazyImage from '@/components/lazyImage.vue'
+import imagePreviewModal from '@/components/imagePreviewModal.vue'
 
 export default {
-  components: { lazyImage },
+  components: { lazyImage, imagePreviewModal },
 
   props: {
-    title: { type: String, default: '' },
-    images: { type: Array, default: () => [] },
-    frontend: { type: String, default: '' },
-    backend: { type: String, default: '' },
-    frontendName: { type: String, default: '' },
-    backendName: { type: String, default: '' },
+    project: { type: Object, required: true },
   },
 
   emits: ['close'],
@@ -91,54 +87,34 @@ export default {
   data() {
     return {
       currentIndex: null,
-      previouslyFocused: null,
     }
   },
 
-  mounted() {
-    document.addEventListener('keydown', this.onKeyDown)
-  },
+  computed: {
+    title() {
+      return this.$t(this.project.titleKey)
+    },
 
-  beforeUnmount() {
-    document.removeEventListener('keydown', this.onKeyDown)
+    images() {
+      return this.project.images
+    },
   },
 
   methods: {
-    onKeyDown(event) {
-      if (this.currentIndex === null) {
-        return
-      }
-
-      if (event.key === 'Escape') {
-        this.closePreview()
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault()
-        this.nextImage()
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault()
-        this.previousImage()
-      } else if (event.key === 'Tab') {
-        this.trapFocus(event)
-      }
+    openPreview(index) {
+      this.currentIndex = index
     },
 
-    trapFocus(event) {
-      const modal = this.$refs.modal
-      if (!modal) return
+    closePreview() {
+      this.currentIndex = null
+    },
 
-      const focusable = [modal, ...modal.querySelectorAll('[tabindex="0"]')]
-      const currentIdx = focusable.indexOf(document.activeElement)
-
-      event.preventDefault()
-      let nextIdx
-      if (currentIdx === -1) {
-        nextIdx = event.shiftKey ? focusable.length - 1 : 0
+    onNavigate(direction) {
+      if (direction > 0) {
+        this.nextImage()
       } else {
-        nextIdx = event.shiftKey
-          ? (currentIdx - 1 + focusable.length) % focusable.length
-          : (currentIdx + 1) % focusable.length
+        this.previousImage()
       }
-      focusable[nextIdx]?.focus()
     },
 
     nextImage() {
@@ -152,24 +128,6 @@ export default {
         this.currentIndex--
       }
     },
-
-    openPreview(index) {
-      if (this.currentIndex === null) {
-        this.previouslyFocused = document.activeElement
-        this.currentIndex = index
-        this.$nextTick(() => {
-          this.$refs.modal?.focus()
-        })
-      } else {
-        this.currentIndex = index
-      }
-    },
-
-    closePreview() {
-      this.currentIndex = null
-      this.previouslyFocused?.focus()
-      this.previouslyFocused = null
-    },
   },
 }
 </script>
@@ -179,20 +137,14 @@ export default {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin: var(--space-4) var(--space-4) var(--space-3) calc(var(--sidebar-width) + var(--space-4));
+  margin: var(--space-4) var(--space-4) var(--space-3) var(--content-gutter);
 }
 
 .back-button {
-  background-color: var(--color-surface-alt);
-  border: none;
-  border-radius: var(--radius);
   color: var(--color-on-surface);
   font-size: 1rem;
   padding: 0.5rem 0.8rem;
-}
-
-.back-button:hover {
-  background-color: var(--color-surface-hover);
+  cursor: pointer;
 }
 
 .gallery-title {
@@ -203,7 +155,7 @@ export default {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--space-3);
-  margin: 0 var(--space-4) var(--space-4) calc(var(--sidebar-width) + var(--space-4));
+  margin: 0 var(--space-4) var(--space-4) var(--content-gutter);
 }
 
 .image-grid img {
@@ -222,29 +174,12 @@ export default {
   display: flex;
   justify-content: center;
   gap: var(--space-4);
-  margin: 0 var(--space-4) var(--space-4) calc(var(--sidebar-width) + var(--space-4));
+  margin: 0 var(--space-4) var(--space-4) var(--content-gutter);
 }
 
 .gallery-links a {
   display: inline-block;
   padding: 0.5rem 0.8rem;
-  border-radius: var(--radius);
-  background-color: var(--color-surface-alt);
-}
-
-.gallery-links a:hover {
-  background-color: var(--color-surface-hover);
-}
-
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
-  background-color: rgba(0, 0, 0, 0.85);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: auto;
 }
 
 .preview {

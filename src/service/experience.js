@@ -21,10 +21,4 @@ const experience = [
   },
 ]
 
-function getExperience() {
-  return experience
-}
-
-export default {
-  getExperience,
-}
+export default experience

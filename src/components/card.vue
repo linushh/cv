@@ -2,19 +2,16 @@
   <div class="card">
     <lazyImage
       v-if="image"
+      v-keyboard-activate="showPreview"
       :src="image"
       class="img"
       :class="imageVariant"
       :alt="title"
-      role="button"
-      tabindex="0"
       @click="showPreview"
-      @keydown.enter="showPreview"
-      @keydown.space.prevent="showPreview"
     />
 
     <div class="container">
-      <h4 :style="titleHighlight ? { color: 'var(--hl-title)' } : null">
+      <h4 :class="{ 'title-highlight': titleHighlight }">
         <b>
           {{ title }}
         </b>
@@ -22,28 +19,18 @@
       <p class="margin-ten">{{ text }}</p>
     </div>
 
-    <Teleport to="body">
-      <div
-        v-if="isPreviewOpen"
-        ref="modal"
-        class="modal"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="title"
-        tabindex="-1"
-        @click.self="closePreview"
-      >
-        <img :src="image" :alt="title" :class="imageVariant" />
-      </div>
-    </Teleport>
+    <imagePreviewModal :open="isPreviewOpen" :label="title" centered @close="isPreviewOpen = false">
+      <img :src="image" :alt="title" class="preview-image" />
+    </imagePreviewModal>
   </div>
 </template>
 
 <script>
 import lazyImage from '@/components/lazyImage.vue'
+import imagePreviewModal from '@/components/imagePreviewModal.vue'
 
 export default {
-  components: { lazyImage },
+  components: { lazyImage, imagePreviewModal },
 
   props: {
     text: { type: String, default: '' },
@@ -60,41 +47,12 @@ export default {
   data() {
     return {
       isPreviewOpen: false,
-      previouslyFocused: null,
     }
   },
 
-  mounted() {
-    document.addEventListener('keydown', this.onKeyDown)
-  },
-
-  beforeUnmount() {
-    document.removeEventListener('keydown', this.onKeyDown)
-  },
-
   methods: {
-    onKeyDown(event) {
-      if (event.key === 'Escape' && this.isPreviewOpen) {
-        this.closePreview()
-      } else if (event.key === 'Tab' && this.isPreviewOpen) {
-        // Focus trap: modal has no focusable children, keep focus on container
-        event.preventDefault()
-        this.$refs.modal?.focus()
-      }
-    },
-
     showPreview() {
-      this.previouslyFocused = document.activeElement
       this.isPreviewOpen = true
-      this.$nextTick(() => {
-        this.$refs.modal?.focus()
-      })
-    },
-
-    closePreview() {
-      this.isPreviewOpen = false
-      this.previouslyFocused?.focus()
-      this.previouslyFocused = null
     },
   },
 }
@@ -133,6 +91,10 @@ export default {
   width: auto;
 }
 
+.title-highlight {
+  color: var(--hl-title);
+}
+
 .img {
   background-color: var(--color-surface-alt);
   border-radius: var(--radius);
@@ -155,20 +117,7 @@ export default {
   object-fit: contain;
 }
 
-.modal {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: var(--z-modal);
-}
-
-.modal img {
+.preview-image {
   max-width: 90%;
   max-height: 90%;
   border-radius: var(--radius);

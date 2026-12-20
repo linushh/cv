@@ -18,15 +18,4 @@ const technologies = [
 
 const practices = ['DRY', 'TDD', 'KISS', 'Agile', 'SDD', 'LLM wiki', 'AI code review']
 
-function getTechnologies() {
-  return technologies
-}
-
-function getPractices() {
-  return practices
-}
-
-export default {
-  getTechnologies,
-  getPractices,
-}
+export default { technologies, practices }

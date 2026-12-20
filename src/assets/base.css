@@ -29,18 +29,6 @@
   --hl-4: #1abc9c; /* teal */
   --hl-5: #bb9af7; /* magenta */
   --hl-6: #ff9e64; /* orange */
-  --hl-nav-1: var(--hl-1);
-  --hl-nav-2: var(--hl-2);
-  --hl-nav-3: var(--hl-3);
-  --hl-nav-4: var(--hl-4);
-  --hl-nav-5: var(--hl-5);
-  --hl-nav-6: var(--hl-6);
-  --hl-tag-1: var(--hl-1);
-  --hl-tag-2: var(--hl-2);
-  --hl-tag-3: var(--hl-3);
-  --hl-tag-4: var(--hl-4);
-  --hl-tag-5: var(--hl-5);
-  --hl-tag-6: var(--hl-6);
   --hl-title: var(--hl-1);
   --hl-hero-name: var(--hl-1); /* blue */
   --hl-hero-role: var(--hl-4); /* teal */
@@ -49,12 +37,6 @@
   --hl-toggle-icon: var(--hl-6); /* orange */
   --hl-lang-icon: var(--hl-3); /* green */
   --hl-lang-text: var(--hl-2); /* yellow */
-  --hl-icon-1: var(--hl-1);
-  --hl-icon-2: var(--hl-2);
-  --hl-icon-3: var(--hl-3);
-  --hl-icon-4: var(--hl-4);
-  --hl-icon-5: var(--hl-5);
-  --hl-icon-6: var(--hl-6);
   --hl-sun: var(--hl-2); /* yellow — the sun icon shows in dark mode */
   --hl-moon: var(--hl-1); /* moon only shows in light mode, see override there */
   --hl-scroll-icon: var(--hl-4); /* teal */
@@ -88,24 +70,12 @@ body.light-mode {
 
   /* deep rainbow: same hues as dark mode, darkened to pass AA on every light
      surface including hover backgrounds (verified 4.6-8.2:1) */
-  --hl-nav-1: #1e3a8a; /* blue */
-  --hl-nav-2: #4a3608; /* yellow-olive */
-  --hl-nav-3: #14532d; /* green */
-  --hl-nav-4: #134e4a; /* teal */
-  --hl-nav-5: #581c87; /* purple */
-  --hl-nav-6: #7c2d12; /* rust-orange */
-  --hl-icon-1: var(--hl-nav-1);
-  --hl-icon-2: var(--hl-nav-2);
-  --hl-icon-3: var(--hl-nav-3);
-  --hl-icon-4: var(--hl-nav-4);
-  --hl-icon-5: var(--hl-nav-5);
-  --hl-icon-6: var(--hl-nav-6);
-  --hl-tag-1: var(--hl-nav-1);
-  --hl-tag-2: var(--hl-nav-2);
-  --hl-tag-3: var(--hl-nav-3);
-  --hl-tag-4: var(--hl-nav-4);
-  --hl-tag-5: var(--hl-nav-5);
-  --hl-tag-6: var(--hl-nav-6);
+  --hl-1: #1e3a8a; /* blue */
+  --hl-2: #4a3608; /* yellow-olive */
+  --hl-3: #14532d; /* green */
+  --hl-4: #134e4a; /* teal */
+  --hl-5: #581c87; /* purple */
+  --hl-6: #7c2d12; /* rust-orange */
   --hl-title: #174aba; /* vivid blue, 5.0:1 on bg / 5.5:1 on card */
   --hl-hero-name: #174aba; /* vivid blue */
   --hl-hero-role: #0d5e4e; /* vivid teal, 4.9:1 on bg */
@@ -138,6 +108,7 @@ body.light-mode {
   --topbar-height: 56px;
   --sidebar-width: 40px;
   --sidebar-expanded-width: 220px;
+  --content-gutter: calc(var(--sidebar-width) + var(--space-4));
   --touch-target: 44px;
 }
 
@@ -199,6 +170,17 @@ p {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Shared chip-button look; components add their own layout (padding, color). */
+.surface-button {
+  background-color: var(--color-surface-alt);
+  border: none;
+  border-radius: var(--radius);
+}
+
+.surface-button:hover {
+  background-color: var(--color-surface-hover);
 }
 
 .page-enter-active,

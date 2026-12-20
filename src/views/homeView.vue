@@ -1,8 +1,8 @@
 <template>
   <div class="background-color">
     <section class="hero">
-      <lazyImage :src="image" :alt="socials.name" width="160" height="160" class="avatar" />
-      <h2 class="hero-name">{{ socials.name }}</h2>
+      <lazyImage :src="image" :alt="owner" width="160" height="160" class="avatar" />
+      <h2 class="hero-name">{{ owner }}</h2>
       <p class="hero-role">{{ $t('home.role') }}</p>
 
       <div class="hero-actions">
@@ -39,7 +39,7 @@ export default {
   data() {
     return {
       image: profile,
-      socials: socials.getSocials(),
+      owner: socials.name,
     }
   },
 

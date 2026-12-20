@@ -1,7 +1,7 @@
 <template>
   <button
     v-show="visible"
-    class="scroll-to-top"
+    class="scroll-to-top surface-button"
     :title="$t('common.backToTop')"
     :aria-label="$t('common.backToTop')"
     @click="scrollToTop"
@@ -44,16 +44,9 @@ export default {
   bottom: 1.5rem;
   right: 1.5rem;
   z-index: 2;
-  background-color: var(--color-surface-alt);
-  border: none;
-  border-radius: var(--radius);
   color: var(--hl-scroll-icon);
   font-size: 1.1rem;
   padding: 0.6rem 0.8rem;
   cursor: pointer;
-}
-
-.scroll-to-top:hover {
-  background-color: var(--color-surface-hover);
 }
 </style>

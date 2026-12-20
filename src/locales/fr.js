@@ -53,23 +53,22 @@ J'espère que vous y trouverez quelque chose d'intéressant et n'hésitez pas à
     internshipsHeading: 'Stages',
     otherHeading: 'Autre',
     infobricTitle: "Infobric Hyrma AB – Développeur Fullstack, mars 2025 – aujourd'hui",
-    infobricText: `Développe la plateforme Hyrma, l'une des principales solutions SaaS suédoises pour le secteur de la location.
+    infobric: `Développe la plateforme Hyrma, l'une des principales solutions SaaS suédoises pour le secteur de la location.
 * Optimisé un export Excel de grands volumes de clients en remplaçant des requêtes répétées en base de données par des récupérations par lot, réduisant le temps de téléchargement de plusieurs minutes (parfois sans aboutir) à moins de 10 secondes.
 * Construit une intégration avec l'organisme de crédit Syna permettant aux clients professionnels de la plateforme de voir si leurs clients ont des incidents de paiement, directement dans le système.
 * Construit des intégrations avec les logiciels de comptabilité Fortnox et Briox pour relier Hyrma à la comptabilité des clients.`,
     nackademinTitle:
       'Nackademin – Développeur Java, formation professionnelle (YH) à distance, 2022–2024',
-    nackademinText:
+    nackademin:
       'Axée sur Java, le développement backend et frontend, les bases de données, DevOps et la sécurité IT.',
     skolonTitle: 'Skolon AB – Développeur Fullstack (LIA), 2023',
-    skolonText:
+    skolon:
       'Développé des API et des intégrations vers le secteur EdTech, de la correction de bugs à de nouvelles fonctionnalités. Tout le travail passait par une revue de code.',
     saabTitle: 'Saab AB – Spécialiste en sécurité IT (LIA), 2023',
-    saabText:
-      "Travaillé sur la sécurité IT sous la direction d'un architecte en sécurité IT et appris les principes et tactiques de la sécurité de l'information.",
+    saab: "Travaillé sur la sécurité IT sous la direction d'un architecte en sécurité IT et appris les principes et tactiques de la sécurité de l'information.",
     fritidsgardTitle: 'Centre de jeunesse – travail avec des jeunes',
     bredakraTitle: 'Bredåkra – Travail saisonnier',
-    bredakraText: 'Entretien des parcs et des cimetières à Kallinge.',
+    bredakra: 'Entretien des parcs et des cimetières à Kallinge.',
   },
 
   skills: {

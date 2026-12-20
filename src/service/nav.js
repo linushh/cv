@@ -7,10 +7,4 @@ const experience = {
   icon: 'fa-solid fa-briefcase',
 }
 
-function getNavItems() {
-  return [home, skills, projects, experience]
-}
-
-export default {
-  getNavItems,
-}
+export default [home, skills, projects, experience]

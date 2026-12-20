@@ -12,7 +12,7 @@ const experienceImages = {
 }
 
 function getExperienceImages() {
-  const entries = experience.getExperience()
+  const entries = experience
 
   for (const entry of entries) {
     if (!experienceImages[entry.id]) {
