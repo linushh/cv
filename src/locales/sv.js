@@ -38,6 +38,39 @@ Jag hoppas att du hittar något intressant här, och tveka inte att kontakta mig
     aboutTitle: 'Om mig',
   },
 
+  resume: {
+    summary:
+      'Fullstackutvecklare med snart 2 års yrkeserfarenhet av att bygga REST API:er och integrationer i verksamhetskritiska system. Jag arbetar främst med .NET och JavaScript/TypeScript och värdesätter ren, underhållbar kod och är ivrig att fortsätta utvecklas och ta mig an nya utmaningar.',
+    profileTitle: 'Teknisk profil',
+    profileDailyLabel: 'Dagligt arbete',
+    profileDaily: 'C#, .NET, JavaScript, TypeScript, MariaDB/MySQL, REST API:er, Git, GitHub CI/CD',
+    profileEducationLabel: 'Från utbildningen',
+    profileEducation: 'Java, Spring Boot, TDD',
+    profileMeritsLabel: 'Meriter',
+    profileMerits:
+      'Arbetat med ISO 27001 (informationssäkerhet) och ISO 9001 (kvalitetsledning). Godkänd säkerhetsprövning i säkerhetsklass 3 genom Skill inom personalsäkerhet',
+    educationHeading: 'Utbildning',
+    internshipsHeading: 'Praktik',
+    otherHeading: 'Övrigt',
+    infobricTitle: 'Infobric Hyrma AB – Fullstackutvecklare, mars 2025 – nu',
+    infobricText: `Utvecklar Hyrma-plattformen, en av Sveriges ledande SaaS-lösningar för uthyrningsbranschen.
+* Optimerat en Excel-export av stora kundmängder genom att ersätta upprepade databasfrågor med batchhämtning, vilket minskade nedladdningstiden från flera minuter (ibland utan att den slutfördes) till under 10 sekunder.
+* Byggt en integration mot kreditupplysningsföretaget Syna som låter plattformens företagskunder se om deras kunder har betalningsanmärkningar direkt i systemet.
+* Byggt integrationer mot ekonomisystemen Fortnox och Briox för att koppla ihop Hyrma med kundernas bokföring.`,
+    nackademinTitle: 'Nackademin – Javautvecklare, YH-utbildning på distans, 2022–2024',
+    nackademinText:
+      'Inriktning mot Java, backend- och frontendutveckling, databaser, DevOps och IT-säkerhet.',
+    skolonTitle: 'Skolon AB – Fullstackutvecklare (LIA), 2023',
+    skolonText:
+      'Utvecklade API:er och integrationer mot EdTech-sektorn, från buggfixar till nya funktioner. Allt arbete gick igenom kodgranskning.',
+    saabTitle: 'Saab AB – IT-säkerhetsspecialist (LIA), 2023',
+    saabText:
+      'Arbetade med IT-säkerhet under en IT-säkerhetsarkitekt och lärde mig principer och taktiker inom informationssäkerhet.',
+    fritidsgardTitle: 'Fritidsgård – arbete med ungdomar',
+    bredakraTitle: 'Bredåkra – Säsongsarbete',
+    bredakraText: 'Park- och kyrkogårdsförvaltning i Kallinge.',
+  },
+
   skills: {
     java: `Under min utbildning var Java vårt huvudspråk. Vi använde mest de nyare versionerna, Java 17.
 På mitt tidigare jobb utvecklades backenden främst med Java.`,
@@ -57,6 +90,13 @@ Numera är det min huvudsakliga teknikstack.`,
 Att arbeta med den känns väldigt likt att arbeta med MySQL.`,
   },
 
+  goodToKnow: {
+    title: 'Bra att veta',
+    text: 'Jag har arbetat med ISO 27001 (informationssäkerhet) och ISO 9001 (kvalitetsledning) och jag har klarat säkerhetsprövning i säkerhetsklass 3 genom Skill inom personalsäkerhet.\n\nJag arbetar omfattande med AI i agentbaserad utveckling — agent-CLI:er och MCP-servrar (git, Intercom, Outlook) som jag installerat och använder. Jag driver specifikationerna och arkitekturen och granskar all kod som agenterna genererar; SDD och LLM wiki-arkitekturer höjer träffsäkerheten i det agenterna producerar.',
+    technologiesTitle: 'Tekniker',
+    practicesTitle: 'Arbetssätt',
+  },
+
   experience: {
     infobricTitle: 'Infobric Hyrma AB - Mjukvaruutvecklare. Sverige',
     infobric: `På Infobric Hyrma arbetar jag som mjukvaruutvecklare och utvecklar mjukvaran som används i Hyrma-plattformen.
@@ -65,32 +105,13 @@ Mitt arbete är främst fokuserat på C#, MVC, JavaScript och MariaDB/MySQL.
 
 En typisk dag består av kodning och ett agilt arbetssätt med sprintar, dagliga standups och andra agila praktiker, där jag alltid följer best practices.`,
 
-    skolonTitle: 'Skolon AB - Fullstackutvecklare (Praktik). Östra piren Karlshamn, Sverige',
-    skolon: `Under en av mina praktikperioder arbetade jag som fullstackutvecklare på Skolon AB.
+    skolonTitle: 'Skolon AB - Fullstackutvecklare. Östra piren Karlshamn, Sverige',
+    skolon: `Som en del av min utbildning gjorde jag praktik som fullstackutvecklare på Skolon AB, ett EdTech-företag. Jag arbetade främst med API:er och integrationer mot EdTech-sektorn, med uppgifter från buggfixar till nya funktioner. Färdigt arbete gick alltid igenom kodgranskning, där jag lärde mig mycket genom konstruktiv kritik.`,
 
-Teknologier som jag utvecklade vidare under min tid på Skolon inkluderade:
-* Java 17 och Spring Boot
-* JavaScript och Vue.js (Options API)
-* HTML och CSS
-* MySQL
-* Postman
-* Table Plus
-* Git
-* Bitbucket
-* Wrike
+    saabTitle: 'Saab AB - IT-säkerhetsspecialist. Kockums Karlskrona, Sverige',
+    saab: `Under min utbildning gjorde jag praktik på Saab Kockums i Karlskrona, där jag arbetade med IT-säkerhet under en IT-säkerhetsarkitekt.
 
-En typisk dag kunde innehålla ett standup-möte där vi gick igenom vad som behövde göras under dagen för varje person, att ta emot ärenden via Wrike och sedan genomföra dagens uppgifter. Det kunde vara allt från att hitta buggar till att implementera helt nya funktioner.
-
-När uppgiften var klar och commits skickats till Bitbucket genomfördes alltid en kodgranskning där jag lärde mig mycket genom konstruktiv kritik.`,
-
-    saabTitle: 'Saab AB - IT-säkerhetsspecialist (Praktik). Kockums Karlskrona, Sverige',
-    saab: `Under min utbildning till Java-utvecklare lyckades jag få en fot inom dörren på Saab Kockums i Karlskrona, där jag arbetade med IT-säkerhet under en IT-säkerhetsarkitekt.
-
-Jag arbetade med verktyg som Jira och andra interna verktyg som Saab AB kunde erbjuda.
-
-Vi hade dagliga standup-möten och jag fick lära mig om olika principer och taktiker inom informationssäkerhet.
-
-På grund av säkerhetsklassificeringen kan jag inte gå in på så många detaljer.`,
+Jag arbetade med interna verktyg som Saab AB kunde erbjuda. Jag fick lära mig om olika principer och taktiker inom informationssäkerhet.`,
 
     bredakraTitle: 'Bredåkra - Säsongsarbete, Grönytor. Bredåkra Kallinge, Sverige',
     bredakra: `Jag arbetade med parkförvaltning och skötte både parkarbete (grönytor) och begravningsjänster, som att täcka både jordgravar med kistor och urnplaceringar.

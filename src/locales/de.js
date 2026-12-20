@@ -38,6 +38,39 @@ Ich hoffe, du findest hier etwas Interessantes, und zögere nicht, mich zu konta
     aboutTitle: 'Über mich',
   },
 
+  resume: {
+    summary:
+      'Fullstack-Entwickler mit bald 2 Jahren Berufserfahrung im Aufbau von REST-APIs und Integrationen in geschäftskritischen Systemen. Ich arbeite hauptsächlich mit .NET und JavaScript/TypeScript, lege Wert auf sauberen, wartbaren Code und möchte mich weiterentwickeln und neue Herausforderungen annehmen.',
+    profileTitle: 'Technisches Profil',
+    profileDailyLabel: 'Tägliche Arbeit',
+    profileDaily: 'C#, .NET, JavaScript, TypeScript, MariaDB/MySQL, REST-APIs, Git, GitHub CI/CD',
+    profileEducationLabel: 'Aus der Ausbildung',
+    profileEducation: 'Java, Spring Boot, TDD',
+    profileMeritsLabel: 'Qualifikationen',
+    profileMerits:
+      'Gearbeitet mit ISO 27001 (Informationssicherheit) und ISO 9001 (Qualitätsmanagement). Sicherheitsüberprüfung der Klasse 3 bestanden über Skills Personalsicherheitsdienst',
+    educationHeading: 'Ausbildung',
+    internshipsHeading: 'Praktika',
+    otherHeading: 'Sonstiges',
+    infobricTitle: 'Infobric Hyrma AB – Fullstack-Entwickler, März 2025 – heute',
+    infobricText: `Entwickle die Hyrma-Plattform, eine der führenden SaaS-Lösungen Schwedens für die Vermietungsbranche.
+* Optimiert einen Excel-Export großer Kundenmengen, indem wiederholte Datenbankabfragen durch Batch-Abrufe ersetzt wurden – die Downloadzeit sank von mehreren Minuten (teilweise ohne Abschluss) auf unter 10 Sekunden.
+* Gebaut eine Integration mit dem Kreditauskunftsunternehmen Syna, mit der Firmenkunden der Plattform direkt im System sehen können, ob ihre Kunden Zahlungsausfälle haben.
+* Gebaut Integrationen mit den Buchhaltungssystemen Fortnox und Briox, um Hyrma mit der Buchhaltung der Kunden zu verbinden.`,
+    nackademinTitle: 'Nackademin – Java-Entwickler, Berufsausbildung (YH) remote, 2022–2024',
+    nackademinText:
+      'Schwerpunkt auf Java, Backend- und Frontend-Entwicklung, Datenbanken, DevOps und IT-Sicherheit.',
+    skolonTitle: 'Skolon AB – Fullstack-Entwickler (LIA), 2023',
+    skolonText:
+      'APIs und Integrationen für den EdTech-Bereich entwickelt, von Bugfixes bis zu neuen Funktionen. Alle Arbeiten durchliefen ein Code-Review.',
+    saabTitle: 'Saab AB – IT-Sicherheitsspezialist (LIA), 2023',
+    saabText:
+      'Im Bereich IT-Sicherheit unter einem IT-Sicherheitsarchitekten gearbeitet und Grundsätze und Taktiken der Informationssicherheit gelernt.',
+    fritidsgardTitle: 'Jugendzentrum – Arbeit mit Jugendlichen',
+    bredakraTitle: 'Bredåkra – Saisonarbeit',
+    bredakraText: 'Park- und Friedhofspflege in Kallinge.',
+  },
+
   skills: {
     java: `In meiner Ausbildung war Java unsere Hauptsprache. Wir verwendeten hauptsächlich die neueren Versionen, Java 17.
 In meinem vorherigen Job wurde das Backend hauptsächlich mit Java entwickelt.`,
@@ -57,6 +90,13 @@ Heute ist es mein wichtigster Technologie-Stack.`,
 Die Arbeit damit fühlt sich sehr ähnlich an wie die Arbeit mit MySQL.`,
   },
 
+  goodToKnow: {
+    title: 'Gut zu wissen',
+    text: 'Ich habe mit den Normen ISO 27001 (Informationssicherheit) und ISO 9001 (Qualitätsmanagement) gearbeitet und eine Sicherheitsüberprüfung der Stufe 3 über Skills Personalsicherheitsdienst bestanden.\n\nIch arbeite umfangreich mit KI in agentischer Entwicklung — Agenten-CLIs und MCP-Server (git, Intercom, Outlook), die ich installiert habe und nutze. Ich gebe die Specs und die Architektur vor und prüfe allen Code, den die Agenten generieren; SDD und LLM-Wiki-Architekturen erhöhen die Genauigkeit dessen, was die Agenten produzieren.',
+    technologiesTitle: 'Technologien',
+    practicesTitle: 'Arbeitsweisen',
+  },
+
   experience: {
     infobricTitle: 'Infobric Hyrma AB - Softwareentwickler. Schweden',
     infobric: `Bei Infobric Hyrma arbeite ich als Softwareentwickler und entwickle die Software, die in der Hyrma-Plattform verwendet wird.
@@ -65,32 +105,13 @@ Meine Arbeit konzentriert sich hauptsächlich auf C#, MVC, JavaScript und MariaD
 
 Ein typischer Tag besteht aus Programmieren und einem agilen Arbeitsablauf mit Sprints, täglichen Standups und anderen agilen Praktiken, wobei ich stets Best Practices einhalte.`,
 
-    skolonTitle: 'Skolon AB - Fullstack-Entwickler (Praktikum). Östra piren Karlshamn, Schweden',
-    skolon: `Während eines meiner Praktika habe ich als Fullstack-Webentwickler bei Skolon AB gearbeitet.
+    skolonTitle: 'Skolon AB - Fullstack-Entwickler. Östra piren Karlshamn, Schweden',
+    skolon: `Im Rahmen meiner Ausbildung absolvierte ich ein Praktikum als Fullstack-Webentwickler bei Skolon AB, einem EdTech-Unternehmen. Ich arbeitete hauptsächlich mit APIs und Integrationen für den EdTech-Bereich, mit Aufgaben von der Fehlerbehebung bis hin zu neuen Funktionen. Abgeschlossene Arbeit durchlief immer ein Code-Review, bei dem ich durch konstruktive Kritik viel gelernt habe.`,
 
-Technologien, die ich während meiner Zeit bei Skolon weiterentwickelt habe, umfassen:
-* Java 17 und Spring Boot
-* JavaScript und Vue.js (Options API)
-* HTML und CSS
-* MySQL
-* Postman
-* Table Plus
-* Git
-* Bitbucket
-* Wrike
+    saabTitle: 'Saab AB - IT-Sicherheitsspezialist. Kockums Karlskrona, Schweden',
+    saab: `Während meiner Ausbildung absolvierte ich ein Praktikum bei Saab Kockums in Karlskrona, wo ich unter einem IT-Sicherheitsarchitekten im Bereich IT-Sicherheit gearbeitet habe.
 
-Ein typischer Tag konnte ein Standup-Meeting umfassen, bei dem durchgegangen wurde, was an diesem Tag für jede Person zu erledigen war, das Empfangen von Tickets über Wrike und dann das Ausführen der Aufgaben. Das reichte von der Fehlersuche bis zur Implementierung ganz neuer Funktionen.
-
-Wenn die Aufgabe abgeschlossen und die Commits an Bitbucket gesendet waren, gab es immer ein Code-Review, bei dem ich durch konstruktive Kritik viel gelernt habe.`,
-
-    saabTitle: 'Saab AB - IT-Sicherheitsspezialist (Praktikum). Kockums Karlskrona, Schweden',
-    saab: `Während meiner Ausbildung zum Java-Entwickler habe ich es geschafft, bei Saab Kockums in Karlskrona einen Fuß in die Tür zu bekommen, wo ich unter einem IT-Sicherheitsarchitekten im Bereich IT-Sicherheit gearbeitet habe.
-
-Ich habe mit Tools wie Jira und anderen internen Tools gearbeitet, die Saab AB anbieten konnte.
-
-Wir hatten tägliche Standups, und ich konnte verschiedene Grundsätze und Taktiken der Informationssicherheit kennenlernen.
-
-Aufgrund der Sicherheitsklassifizierung kann ich nicht viele Details nennen.`,
+Ich habe mit internen Tools gearbeitet, die Saab AB anbieten konnte. Ich konnte verschiedene Grundsätze und Taktiken der Informationssicherheit kennenlernen.`,
 
     bredakraTitle: 'Bredåkra - Saisonarbeit, Grünanlagen. Bredåkra Kallinge, Schweden',
     bredakra: `Ich habe in der Parkverwaltung gearbeitet und mich sowohl um die Parkpflege (Grünanlagen) als auch um Bestattungsdienste gekümmert, wie das Abdecken von Erdgräbern mit Särgen und die Platzierung von Urnen.

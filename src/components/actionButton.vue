@@ -27,7 +27,9 @@ export default {
     },
 
     linkProps() {
-      return this.to ? { to: this.to } : { href: this.href, download: this.download || undefined }
+      return this.to
+        ? { to: this.to }
+        : { href: this.href, download: this.download ? '' : undefined }
     },
   },
 }
