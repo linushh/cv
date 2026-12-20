@@ -92,9 +92,7 @@ export default {
   flex-direction: column;
 
   box-shadow: var(--shadow-card);
-  transition:
-    box-shadow var(--transition),
-    transform var(--transition);
+  transition: box-shadow var(--transition);
   border-radius: var(--radius);
   background-color: var(--color-card);
   max-width: 960px;
@@ -102,7 +100,6 @@ export default {
 
 .card:hover {
   box-shadow: var(--shadow-card-hover);
-  transform: translateY(-2px);
 }
 
 .container {
@@ -121,6 +118,11 @@ export default {
   max-width: 560px;
   object-fit: cover;
   cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.img:hover {
+  transform: translateY(-2px);
 }
 
 .img.logo {
