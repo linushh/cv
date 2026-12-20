@@ -22,6 +22,7 @@
         tabindex="0"
         @click="openPreview(index)"
         @keydown.enter="openPreview(index)"
+        @keydown.space.prevent="openPreview(index)"
       />
     </div>
 
@@ -35,7 +36,16 @@
     </footer>
 
     <Teleport to="body">
-      <div v-if="currentIndex !== null" class="modal" @click.self="closePreview">
+      <div
+        v-if="currentIndex !== null"
+        ref="modal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="title"
+        tabindex="-1"
+        @click.self="closePreview"
+      >
         <img
           :src="images[currentIndex].src"
           :alt="$t('common.imageAlt', [title, currentIndex + 1])"
@@ -53,6 +63,7 @@
             tabindex="0"
             @click="openPreview(index)"
             @keydown.enter="openPreview(index)"
+            @keydown.space.prevent="openPreview(index)"
           />
         </div>
       </div>
@@ -80,6 +91,7 @@ export default {
   data() {
     return {
       currentIndex: null,
+      previouslyFocused: null,
     }
   },
 
@@ -105,7 +117,28 @@ export default {
       } else if (event.key === 'ArrowLeft') {
         event.preventDefault()
         this.previousImage()
+      } else if (event.key === 'Tab') {
+        this.trapFocus(event)
       }
+    },
+
+    trapFocus(event) {
+      const modal = this.$refs.modal
+      if (!modal) return
+
+      const focusable = [modal, ...modal.querySelectorAll('[tabindex="0"]')]
+      const currentIdx = focusable.indexOf(document.activeElement)
+
+      event.preventDefault()
+      let nextIdx
+      if (currentIdx === -1) {
+        nextIdx = event.shiftKey ? focusable.length - 1 : 0
+      } else {
+        nextIdx = event.shiftKey
+          ? (currentIdx - 1 + focusable.length) % focusable.length
+          : (currentIdx + 1) % focusable.length
+      }
+      focusable[nextIdx]?.focus()
     },
 
     nextImage() {
@@ -121,11 +154,21 @@ export default {
     },
 
     openPreview(index) {
-      this.currentIndex = index
+      if (this.currentIndex === null) {
+        this.previouslyFocused = document.activeElement
+        this.currentIndex = index
+        this.$nextTick(() => {
+          this.$refs.modal?.focus()
+        })
+      } else {
+        this.currentIndex = index
+      }
     },
 
     closePreview() {
       this.currentIndex = null
+      this.previouslyFocused?.focus()
+      this.previouslyFocused = null
     },
   },
 }

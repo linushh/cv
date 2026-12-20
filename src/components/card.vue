@@ -10,6 +10,7 @@
       tabindex="0"
       @click="showPreview"
       @keydown.enter="showPreview"
+      @keydown.space.prevent="showPreview"
     />
 
     <div class="container">
@@ -22,7 +23,16 @@
     </div>
 
     <Teleport to="body">
-      <div v-if="isPreviewOpen" class="modal" @click.self="closePreview">
+      <div
+        v-if="isPreviewOpen"
+        ref="modal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="title"
+        tabindex="-1"
+        @click.self="closePreview"
+      >
         <img :src="image" :alt="title" :class="imageVariant" />
       </div>
     </Teleport>
@@ -50,6 +60,7 @@ export default {
   data() {
     return {
       isPreviewOpen: false,
+      previouslyFocused: null,
     }
   },
 
@@ -65,15 +76,25 @@ export default {
     onKeyDown(event) {
       if (event.key === 'Escape' && this.isPreviewOpen) {
         this.closePreview()
+      } else if (event.key === 'Tab' && this.isPreviewOpen) {
+        // Focus trap: modal has no focusable children, keep focus on container
+        event.preventDefault()
+        this.$refs.modal?.focus()
       }
     },
 
     showPreview() {
+      this.previouslyFocused = document.activeElement
       this.isPreviewOpen = true
+      this.$nextTick(() => {
+        this.$refs.modal?.focus()
+      })
     },
 
     closePreview() {
       this.isPreviewOpen = false
+      this.previouslyFocused?.focus()
+      this.previouslyFocused = null
     },
   },
 }

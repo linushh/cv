@@ -16,12 +16,12 @@ const messages = { en, sv, fr, de }
 
 function getLocale() {
   const saved = localStorage.getItem('locale')
-  if (saved && saved in messages) {
+  if (saved && Object.hasOwn(messages, saved)) {
     return saved
   }
 
   const browser = navigator.language.slice(0, 2)
-  return browser in messages ? browser : 'en'
+  return Object.hasOwn(messages, browser) ? browser : 'en'
 }
 
 export function setLocale(locale) {

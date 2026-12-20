@@ -6,8 +6,8 @@ Detailed rules live in [`.agent/wiki/rules/`](.agent/wiki/rules/) — read the r
 
 ## Commands
 
-`npm run dev` (localhost:5173/cv/) · `npm run build` (verify after changes) · `npm run preview`
-No linter or tests. See [commands.md](.agent/wiki/rules/commands.md).
+`npm run dev` (localhost:5173/cv/) · `npm run build` (verify after changes) · `npm run preview` · `npm run lint` · `npm test`
+See [commands.md](.agent/wiki/rules/commands.md).
 
 ## Stack
 

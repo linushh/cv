@@ -152,7 +152,6 @@ export default {
   border: none;
   border-radius: var(--radius);
   background-color: var(--color-surface-alt);
-  color: var(--color-on-surface);
   font-size: 1.1rem;
   cursor: pointer;
 }
@@ -232,7 +231,6 @@ export default {
 
 .sidebar li.toggle .icon:hover {
   background-color: var(--color-surface-hover);
-  color: var(--color-on-surface);
 }
 
 .sidebar li.divider {
@@ -249,7 +247,6 @@ export default {
   min-width: 0;
   padding: 0;
   overflow: hidden;
-  color: var(--color-on-surface);
 }
 
 .item:hover {
@@ -262,7 +259,6 @@ export default {
   justify-content: center;
   flex: 0 0 var(--sidebar-width);
   height: 100%;
-  color: var(--color-icon-muted);
   font-size: var(--font-size-md);
 }
 
@@ -273,17 +269,12 @@ button.icon {
   cursor: pointer;
 }
 
-.sidebar li:not(.toggle):hover .icon {
-  color: var(--color-on-surface);
-}
-
 .label {
   display: flex;
   align-items: center;
   flex: 1;
   height: 100%;
   padding: 0 0.75rem 0 0.25rem;
-  color: var(--color-on-surface);
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;

@@ -5,6 +5,7 @@
     tabindex="0"
     @click="$emit('open')"
     @keydown.enter="$emit('open')"
+    @keydown.space.prevent="$emit('open')"
   >
     <lazyImage v-if="cover" :src="cover" alt="" class="cover" />
 

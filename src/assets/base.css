@@ -1,37 +1,10 @@
-/* color palette from <https://github.com/vuejs/theme> */
-:root {
-  --vt-c-white: #ffffff;
-  --vt-c-white-soft: #f8f8f8;
-  --vt-c-white-mute: #f2f2f2;
-
-  --vt-c-black: #212121;
-  --vt-c-black-soft: #222222;
-  --vt-c-black-mute: #282828;
-
-  --vt-c-indigo: #2c3e50;
-
-  --vt-c-divider-light-1: rgba(60, 60, 60, 0.29);
-  --vt-c-divider-light-2: rgba(60, 60, 60, 0.12);
-  --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
-  --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
-
-  --vt-c-text-light-1: var(--vt-c-indigo);
-  --vt-c-text-light-2: rgba(60, 60, 60, 0.66);
-  --vt-c-text-dark-1: var(--vt-c-white);
-  --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
-}
-
 /* semantic color variables for this project
    dark mode: Tokyo Night (night variant) — https://github.com/folke/tokyonight.nvim */
 :root {
   --color-background: #1a1b26; /* bg */
-  --color-background-soft: #202331; /* bg blended toward bg_highlight */
-  --color-background-mute: #292e42; /* bg_highlight */
 
   --color-border: #2f3550;
-  --color-border-hover: #3b4261; /* fg_gutter */
 
-  --color-heading: #c0caf5; /* fg */
   --color-text: #a9b1d6; /* fg_dark, 8:1 on bg */
 
   --color-surface: #222534;
@@ -44,7 +17,6 @@
   --color-accent: #7aa2f7; /* blue, 6.8:1 on bg */
   --color-accent-soft: rgba(122, 162, 247, 0.15);
   --color-on-accent: #1a1b26; /* bg navy on blue button, 6.8:1 */
-  --color-icon-muted: #a9b1d6; /* fg_dark */
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.45);
 
@@ -87,8 +59,6 @@
   --hl-moon: var(--hl-1); /* moon only shows in light mode, see override there */
   --hl-scroll-icon: var(--hl-4); /* teal */
   --hl-burger-icon: var(--hl-6); /* orange */
-
-  --section-gap: 160px;
 }
 
 /* light mode: dim neutral ramp (no pure white, near-black text) with a deep
@@ -98,13 +68,9 @@
    only the variables change, components keep using them */
 body.light-mode {
   --color-background: #cfcfcf;
-  --color-background-soft: #d9d9d9;
-  --color-background-mute: #e3e3e3;
 
   --color-border: #b3b3b3;
-  --color-border-hover: #9c9c9c;
 
-  --color-heading: #1a1a1a;
   --color-text: #212427;
 
   --color-surface: #d9d9d9;
@@ -117,7 +83,6 @@ body.light-mode {
   --color-accent: #1e3a8a; /* deep blue, same hue family as TN dark's #7aa2f7 */
   --color-accent-soft: rgba(30, 58, 138, 0.12);
   --color-on-accent: #ffffff;
-  --color-icon-muted: #666666;
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.12);
   --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.2);
 
@@ -165,7 +130,6 @@ body.light-mode {
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.25rem;
-  --font-size-xl: 1.75rem;
   --font-size-hero: clamp(2rem, 6vw, 3rem);
 
   --radius: 8px;
