@@ -34,27 +34,29 @@
       }}</a>
     </footer>
 
-    <div v-if="currentIndex !== null" class="modal" @click.self="closePreview">
-      <img
-        :src="images[currentIndex].src"
-        :alt="$t('common.imageAlt', [title, currentIndex + 1])"
-        class="preview"
-      />
-
-      <div class="filmstrip">
+    <Teleport to="body">
+      <div v-if="currentIndex !== null" class="modal" @click.self="closePreview">
         <img
-          v-for="(image, index) in images"
-          :key="index"
-          :src="image.src"
-          :alt="$t('common.imageAlt', [title, index + 1])"
-          :class="{ active: index === currentIndex }"
-          role="button"
-          tabindex="0"
-          @click="openPreview(index)"
-          @keydown.enter="openPreview(index)"
+          :src="images[currentIndex].src"
+          :alt="$t('common.imageAlt', [title, currentIndex + 1])"
+          class="preview"
         />
+
+        <div class="filmstrip">
+          <img
+            v-for="(image, index) in images"
+            :key="index"
+            :src="image.src"
+            :alt="$t('common.imageAlt', [title, index + 1])"
+            :class="{ active: index === currentIndex }"
+            role="button"
+            tabindex="0"
+            @click="openPreview(index)"
+            @keydown.enter="openPreview(index)"
+          />
+        </div>
       </div>
-    </div>
+    </Teleport>
   </div>
 </template>
 
