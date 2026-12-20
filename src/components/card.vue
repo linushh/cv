@@ -3,7 +3,7 @@
     <lazyImage
       v-if="image"
       :src="image"
-      class="img margin"
+      class="img"
       :class="imageVariant"
       :alt="title"
       role="button"
@@ -95,6 +95,7 @@ export default {
   transition: box-shadow var(--transition);
   border-radius: var(--radius);
   background-color: var(--color-card);
+  padding: var(--space-2);
   max-width: 960px;
 }
 
@@ -152,10 +153,6 @@ export default {
 }
 
 @media (max-width: 768px) {
-  .img {
-    margin: var(--space-1);
-  }
-
   .img.logo {
     width: 100%;
     height: 140px;
